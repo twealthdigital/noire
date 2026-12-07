@@ -21,7 +21,11 @@
   position: absolute;
   inset: 0;
   transform: translate3d(0, -100%, 0);
-  will-change: transform;
+  opacity: 0;
+  will-change: transform, opacity;
+  /* feathered bottom edge: no hard cut while the photo drops in */
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 70%, rgba(0,0,0,.55) 86%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 0%, #000 70%, rgba(0,0,0,.55) 86%, transparent 100%);
 }
 
 .onb__img {
@@ -29,7 +33,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 18%;
+  object-position: 15% 0%;
 }
 
 /* ---------- Bottom: wine overlay sits behind the text ---------- */
@@ -40,16 +44,16 @@
   right: 0;
   bottom: 0;
   padding:
-    150px
+    96px
     max(26px, env(safe-area-inset-right, 0px))
     calc(28px + env(safe-area-inset-bottom, 0px))
     max(26px, env(safe-area-inset-left, 0px));
   background: linear-gradient(
     to top,
     rgba(90, 0, 25, 1)   0%,
-    rgba(90, 0, 25, .97) 42%,
-    rgba(90, 0, 25, .82) 62%,
-    rgba(90, 0, 25, .45) 82%,
+    rgba(90, 0, 25, .96) 50%,
+    rgba(90, 0, 25, .72) 70%,
+    rgba(90, 0, 25, .32) 87%,
     rgba(90, 0, 25, 0)   100%
   );
   transform: translate3d(0, 100%, 0);
@@ -100,7 +104,10 @@
 
 .onb.is-in .onb__media {
   transform: translate3d(0, 0, 0);
-  transition: transform 1.5s cubic-bezier(.22, 1, .36, 1);
+  opacity: 1;
+  transition:
+    transform 1.5s cubic-bezier(.22, 1, .36, 1),
+    opacity .9s ease-out;
 }
 
 .onb.is-in .onb__bottom {

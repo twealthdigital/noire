@@ -57,9 +57,8 @@ html.is-loading body {
   transform: translate3d(0, 0, 0);
   will-change: transform, opacity;
   transition:
-    transform 1s cubic-bezier(.65, 0, .25, 1),
-    opacity 1s cubic-bezier(.4, 0, .6, 1),
-    visibility 0s linear 1s;
+    opacity .8s ease .25s,              /* page fades where it is */
+    visibility 0s linear 1.05s;
   /* keep the logo clear of notch / home indicator */
   padding:
     env(safe-area-inset-top, 0px)
@@ -69,8 +68,7 @@ html.is-loading body {
 }
 
 .loader.is-leaving {
-  transform: translate3d(-100%, 0, 0);   /* swipe off to the left */
-  opacity: 0;                            /* ...fading as it goes */
+  opacity: 0;
   visibility: hidden;
   pointer-events: none;
 }
@@ -81,11 +79,11 @@ html.is-loading body {
   width: 100%;
   /* optical centring: logo sits a touch above true centre */
   transform: translateY(-1.5%);
-  transition: transform 1s cubic-bezier(.65, 0, .25, 1);
+  transition: transform .95s cubic-bezier(.6, 0, .3, 1);
 }
 
-/* logo trails the screen slightly for a smoother, layered swipe */
-.loader.is-leaving .loader__stage { transform: translate3d(-14%, -1.5%, 0); }
+/* only the logo slides out to the left */
+.loader.is-leaving .loader__stage { transform: translate3d(-100%, -1.5%, 0); }
 
 .logo {
   display: block;
@@ -215,5 +213,6 @@ html.is-loading body {
     animation: none;
   }
   .logo { animation: calm-in .9s ease both; }
+  .loader.is-leaving .loader__stage { transform: translateY(-1.5%); }
   @keyframes calm-in { from { opacity: 0; } to { opacity: 1; } }
 }

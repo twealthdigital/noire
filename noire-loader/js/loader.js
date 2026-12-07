@@ -3,7 +3,7 @@
    - sizes the drop distance so pieces always start just
      above the top edge, on any screen
    - waits for the animation AND the page to finish loading
-   - fades the loader out, then fires `noire:loaded`
+   - slides the logo out left while the screen fades, then fires `noire:loaded`
    ========================================================== */
 (function () {
   'use strict';

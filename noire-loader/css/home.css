@@ -374,7 +374,7 @@
    Categories (cream) + shop (wine) + safe area fade
    ========================================================== */
 
-.home__inner { padding-bottom: 0; }             /* category columns run into the shop */
+.home__inner { padding-bottom: 0; }
 
 .sec-head {
   display: flex;
@@ -402,15 +402,12 @@
   text-decoration: none;
 }
 
-/* ----- categories: auto moving, 3 in view, centre one is the hero -----
-   each bag rests on a wine column that deepens as it falls and
-   slips behind the wine shop panel */
-
-@property --end { syntax: '<length>'; inherits: true; initial-value: 130px; }
+/* ----- categories: auto moving, big hero in the centre, small ones at the edges.
+   each bag rests on a light wine wash that fades to transparent ----- */
 
 .cats {
   position: relative;
-  height: 222px;
+  height: 252px;
   margin-top: 2px;
   overflow: hidden;                      /* nothing to scroll, no bars */
   -webkit-mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%);
@@ -429,9 +426,9 @@
   position: absolute;
   top: 6px;
   left: 50%;
-  width: 108px;
-  height: 138px;
-  margin-left: -54px;
+  width: 208px;
+  height: 240px;
+  margin-left: -104px;
   transform-origin: 50% 0;
   will-change: transform, opacity;
 }
@@ -439,8 +436,7 @@
 .cats.is-ready .cat {
   transition:
     transform .7s cubic-bezier(.4, 0, .2, 1),
-    opacity .7s ease,
-    --end .7s cubic-bezier(.4, 0, .2, 1);
+    opacity .7s ease;
 }
 
 .cat__btn {
@@ -455,20 +451,19 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-/* the column: soft wine tint at the top, solid panel wine where it meets the shop */
+/* light wine wash, fading down to nothing */
 .cat__sq {
   position: absolute;
   left: 0;
   right: 0;
-  top: 46px;                              /* = half of the bag's height */
-  height: 230px;                          /* long on purpose, .cats clips it */
-  border-radius: 30px 30px 0 0;
+  top: 92px;                              /* = half of the bag's height */
+  height: 148px;
+  border-radius: 46px 46px 0 0;
   background: linear-gradient(
     to bottom,
-    rgba(122, 10, 46, .16) 0,
-    rgba(122, 10, 46, .48) calc(var(--end) * .45),
-    rgba(122, 10, 46, .88) calc(var(--end) * .78),
-    #7a0a2e var(--end)
+    rgba(122, 10, 46, .34) 0%,
+    rgba(122, 10, 46, .16) 50%,
+    rgba(122, 10, 46, 0)   100%
   );
 }
 
@@ -476,9 +471,9 @@
   position: absolute;
   top: 0;
   left: 50%;
-  width: 104px;
-  height: 92px;
-  margin-left: -52px;
+  width: 208px;
+  height: 184px;
+  margin-left: -104px;
   display: grid;
   place-items: center;
   pointer-events: none;
@@ -495,11 +490,11 @@
   position: absolute;
   left: 0;
   right: 0;
-  top: 106px;
+  top: 207px;
   text-align: center;
-  font: 500 11.5px/1 'Jost', system-ui, sans-serif;
+  font: 500 14.5px/1 'Jost', system-ui, sans-serif;
   letter-spacing: .08em;
-  color: #fbeee6;
+  color: var(--wine-ink);
   white-space: nowrap;
   opacity: 0;
   transition: opacity .5s ease;
@@ -511,7 +506,7 @@
 
 .shop {
   position: relative;
-  margin-top: -30px;                     /* covers the foot of the columns */
+  margin-top: -12px;                     /* the wash slips behind the panel */
   border-radius: 34px 34px 0 0;
   /* plain vertical gradient so the safe area fade can follow it exactly */
   background: linear-gradient(180deg, #7a0a2e 0%, #5a0019 40%, #3d000f 100%);

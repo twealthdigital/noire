@@ -116,11 +116,12 @@
     });
 
     var items = Array.prototype.slice.call(track.children);
-    var n = items.length, cur = 0, step = 112, timer = null;
+    var n = items.length, cur = 0, step = 168, fit = 1, timer = null;
     var AUTO_MS = 2300;
 
     function measure() {
-      step = Math.max(112, Math.min(136, box.clientWidth * .33));
+      step = Math.min(190, box.clientWidth * .415);
+      fit  = Math.min(1, box.clientWidth / 390);          /* shrink on narrow phones */
     }
 
     function place() {
@@ -128,14 +129,12 @@
         var d = i - cur;
         d = (((d + n / 2) % n) + n) % n - n / 2;           /* shortest way round */
         var ad = Math.abs(d);
-        var g  = Math.exp(-d * d / .4);                    /* 1 in the centre, drops fast */
+        var g  = Math.exp(-d * d / .25);                    /* 1 in the centre, drops fast */
         var o  = ad > 1.5 ? 0 : 1;                         /* solid, so columns match the panel */
-        var y  = 14 * g;
-        var s  = .76 + .64 * g;                            /* centre is clearly the biggest */
+        var y  = 26 * (1 - g);
+        var s  = (.48 + .52 * g) * fit;                    /* centre is about twice the sides */
 
         el.style.transform = 'translate3d(' + (d * step).toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) scale(' + s.toFixed(3) + ')';
-        /* gradient turns solid exactly at the shop edge: 222 high - 30 overlap - 6 top */
-        el.style.setProperty('--end', ((186 - y) / s - 46).toFixed(1) + 'px');
         el.style.opacity = o.toFixed(2);
         el.style.zIndex = String(10 - Math.round(ad));
         el.style.pointerEvents = o === 0 ? 'none' : '';

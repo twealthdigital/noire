@@ -268,17 +268,6 @@
           mask-image: linear-gradient(to right, transparent 0%, #000 34%);
 }
 
-/* slide 3: lower half of the Aura poster (model + bag) */
-.slide__img--aura {
-  top: 0;
-  right: 0;
-  bottom: -14%;               /* pushes the poster's own caption out of view */
-  width: 64%;
-  background: url('../assets/story-aura.jpg') 100% 100% / 150% auto no-repeat;
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 30%);
-          mask-image: linear-gradient(to right, transparent 0%, #000 30%);
-}
-
 /* ----- text + button ----- */
 
 .slide__content {

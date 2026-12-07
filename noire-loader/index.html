@@ -8,12 +8,33 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>NOIRÉ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/loader.css">
+  <link rel="stylesheet" href="css/onboarding.css">
 </head>
 <body>
 
-  <!-- App mounts here (next step). -->
-  <main id="app" aria-live="polite"></main>
+  <main id="app">
+
+    <!-- Onboarding -->
+    <section class="onb" id="onboarding" aria-label="Welcome to NOIRÉ">
+      <div class="onb__media">
+        <img class="onb__img" src="assets/onboarding.jpg" alt="" decoding="async">
+      </div>
+
+      <div class="onb__bottom">
+        <h1 class="onb__title">Dress in<br>quiet luxury.</h1>
+        <p class="onb__text">Timeless pieces, refined silhouettes and effortless style, curated for the way you live.</p>
+        <button class="onb__btn" id="getStarted" type="button">
+          <span>Get Started</span>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </section>
+
+  </main>
 
   <!-- NOIRÉ loading screen -->
   <div id="loader" class="loader" role="status" aria-label="Loading NOIRÉ">
@@ -44,5 +65,6 @@
   </div>
 
   <script src="js/loader.js"></script>
+  <script src="js/onboarding.js"></script>
 </body>
 </html>

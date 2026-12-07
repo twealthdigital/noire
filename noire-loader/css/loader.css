@@ -9,7 +9,7 @@
   --wine-mid: #6a0522;
   --wine-glow: #7b0c2e;       /* soft centre glow */
   --ink: #ffffff;             /* logo colour */
-  --app-bg: #fff7f2;          /* placeholder colour behind the loader */
+  --app-bg: var(--wine);      /* behind the loader / onboarding */
 
   --fall: 1.15s;              /* drop time per letter piece */
   --handle-fall: 1.6s;        /* handle drop + lid bounce */

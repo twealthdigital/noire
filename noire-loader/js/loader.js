@@ -38,6 +38,7 @@
   function leave() {
     if (finished) { return; }
     finished = true;
+    document.dispatchEvent(new CustomEvent('noire:leaving'));
     loader.classList.add('is-leaving');
     root.classList.remove('is-loading');
 

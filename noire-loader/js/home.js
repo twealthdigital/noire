@@ -120,7 +120,7 @@
     var AUTO_MS = 2300;
 
     function measure() {
-      step = Math.max(98, Math.min(124, box.clientWidth * .32));
+      step = Math.max(112, Math.min(136, box.clientWidth * .33));
     }
 
     function place() {
@@ -128,10 +128,14 @@
         var d = i - cur;
         d = (((d + n / 2) % n) + n) % n - n / 2;           /* shortest way round */
         var ad = Math.abs(d);
-        var g  = Math.exp(-d * d / .6);                    /* 1 in the centre, drops fast */
-        var o  = ad > 1.5 ? 0 : .8 + .2 * Math.exp(-d * d / 1.4);
+        var g  = Math.exp(-d * d / .4);                    /* 1 in the centre, drops fast */
+        var o  = ad > 1.5 ? 0 : 1;                         /* solid, so columns match the panel */
+        var y  = 14 * g;
+        var s  = .76 + .64 * g;                            /* centre is clearly the biggest */
 
-        el.style.transform = 'translate3d(' + (d * step).toFixed(1) + 'px,' + (18 * g).toFixed(1) + 'px,0) scale(' + (.84 + .32 * g).toFixed(3) + ')';
+        el.style.transform = 'translate3d(' + (d * step).toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) scale(' + s.toFixed(3) + ')';
+        /* gradient turns solid exactly at the shop edge: 222 high - 30 overlap - 6 top */
+        el.style.setProperty('--end', ((186 - y) / s - 46).toFixed(1) + 'px');
         el.style.opacity = o.toFixed(2);
         el.style.zIndex = String(10 - Math.round(ad));
         el.style.pointerEvents = o === 0 ? 'none' : '';

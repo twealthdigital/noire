@@ -98,6 +98,74 @@
     go(0);
   })();
 
+  /* ---------- Categories: auto moving valley carousel ---------- */
+
+  (function () {
+    var box   = document.getElementById('cats');
+    var track = document.getElementById('catsTrack');
+    if (!box || !track) { return; }
+
+    var items = Array.prototype.slice.call(track.children);
+    var n = items.length, cur = 0, step = 80, timer = null;
+    var AUTO_MS = 2300;
+
+    function measure() {
+      step = Math.max(62, Math.min(86, box.clientWidth / 4.6));
+    }
+
+    function place() {
+      items.forEach(function (el, i) {
+        var d  = i - cur;
+        d = (((d + n / 2) % n) + n) % n - n / 2;       /* shortest way round */
+        var g  = Math.exp(-d * d / 2.2);               /* 1 in the centre, falls off smoothly */
+        var ad = Math.abs(d);
+        var o  = ad > 2.5 ? 0 : .42 + .58 * Math.exp(-d * d / 3.2);
+
+        el.style.transform = 'translate3d(' + (d * step).toFixed(1) + 'px,' + (24 * g).toFixed(1) + 'px,0) scale(' + (.78 + .57 * g).toFixed(3) + ')';
+        el.style.opacity = o.toFixed(2);
+        el.style.zIndex = String(10 - Math.round(ad));
+        el.style.pointerEvents = o === 0 ? 'none' : '';
+        el.classList.toggle('is-active', i === cur);
+      });
+    }
+
+    function start() {
+      stop();
+      timer = window.setInterval(function () {
+        if (document.hidden) { return; }
+        cur = (cur + 1) % n;
+        place();
+      }, AUTO_MS);
+    }
+
+    function stop() { if (timer) { window.clearInterval(timer); timer = null; } }
+
+    items.forEach(function (el, i) {
+      el.addEventListener('click', function () {
+        if (i === cur) { return; }
+        cur = i;
+        place();
+        start();
+      });
+    });
+
+    window.addEventListener('resize', function () { measure(); place(); });
+
+    measure();
+    place();
+    window.requestAnimationFrame(function () {
+      window.requestAnimationFrame(function () { box.classList.add('is-ready'); });
+    });
+    start();
+
+    /* hearts */
+    Array.prototype.forEach.call(document.querySelectorAll('.pcard__fav'), function (b) {
+      b.addEventListener('click', function () {
+        b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+      });
+    });
+  })();
+
   /* ---------- Story ---------- */
 
   if (!story) { return; }

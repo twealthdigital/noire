@@ -178,10 +178,9 @@
    at the FULL (expanded) width, and simply get clipped while it is narrow */
 .hero__track {
   --gap: 8px;
-  --full: calc((100cqw - var(--gap) * 2) * .8);   /* 80% slide */
+  --full: calc((100cqw - var(--gap)) * .9);       /* 90% slide */
   container-type: inline-size;
   display: flex;
-  gap: var(--gap);
   aspect-ratio: 1.4;
   max-height: 320px;
   touch-action: pan-y;
@@ -191,7 +190,7 @@
 
 .slide {
   position: relative;
-  flex: 1 1 0;                 /* 1 part = 10% */
+  flex: 0 1 0;                 /* width comes from .w9 / .w1 / .w0 */
   min-width: 0;
   border-radius: 24px;
   overflow: hidden;
@@ -200,10 +199,17 @@
   isolation: isolate;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: flex-grow .95s cubic-bezier(.65, 0, .25, 1);
+  transition:
+    flex-grow .5s cubic-bezier(.4, 0, .2, 1),
+    margin-left .5s cubic-bezier(.4, 0, .2, 1),
+    box-shadow .3s ease;
 }
 
-.slide.is-active { flex-grow: 8; cursor: default; }   /* 8 parts = 80% */
+.slide.w9 { flex-grow: 9; }   /* 90% */
+.slide.w1 { flex-grow: 1; }   /* 10% */
+.slide.w0 { flex-grow: 0; box-shadow: none; }   /* hidden */
+.slide.has-gap { margin-left: var(--gap); }
+.slide.is-active { cursor: default; }
 
 /* fixed full width, anchored left: the slide reveals it as it grows */
 .slide__inner {
@@ -221,31 +227,14 @@
 .slide__img,
 .slide__content {
   opacity: 0;
-  transition: opacity .22s ease;               /* leaves first */
+  transition: opacity .15s ease;               /* leaves first */
 }
 
-.slide.is-active .slide__img {
-  opacity: 1;
-  transition: opacity .7s ease .3s;
-}
-
+.slide.is-active .slide__img,
 .slide.is-active .slide__content {
   opacity: 1;
-  transition: opacity .6s ease .5s;
+  transition: opacity .3s ease .1s;            /* shows up as it opens */
 }
-
-.slide__content > * {
-  transform: translate3d(0, 10px, 0);
-  transition: transform .25s ease;
-}
-
-.slide.is-active .slide__content > * {
-  transform: translate3d(0, 0, 0);
-  transition: transform .9s cubic-bezier(.22, 1, .36, 1) .5s;
-}
-
-.slide__content > :nth-child(2) { transition-delay: 0s; }
-.slide.is-active .slide__content > :nth-child(2) { transition-delay: .6s; }
 
 /* ----- images ----- */
 
@@ -377,8 +366,8 @@
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   transition:
-    width .95s cubic-bezier(.65, 0, .25, 1),
-    background-color .6s ease;
+    width .5s cubic-bezier(.4, 0, .2, 1),
+    background-color .3s ease;
 }
 
 .dot::before {               /* bigger tap target */
@@ -570,7 +559,7 @@
 @media (prefers-reduced-motion: reduce) {
   .home,
   .home__item { transform: none; }
-  .slide, .slide__img, .slide__content, .slide__content > *, .dot { transition-duration: .01s !important; transition-delay: 0s !important; }
+  .slide, .slide__img, .slide__content, .dot { transition-duration: .01s !important; transition-delay: 0s !important; }
   .story, .story.is-open { transform: none; }
   .onb.is-leaving { transform: none; }
 }

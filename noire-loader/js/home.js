@@ -50,6 +50,15 @@
         if (on) { s.removeAttribute('role'); s.removeAttribute('tabindex'); }
         else    { s.setAttribute('role', 'button'); s.setAttribute('tabindex', '0'); }
       });
+      /* widths: 90 / 10 / 0, 0 / 90 / 10, 0 / 10 / 90 */
+      var W = n === 0 ? [9, 1, 0] : n === 1 ? [0, 9, 1] : [0, 1, 9];
+      var seen = false;
+      slides.forEach(function (s, i) {
+        s.classList.remove('w0', 'w1', 'w9');
+        s.classList.add('w' + W[i]);
+        s.classList.toggle('has-gap', W[i] > 0 && seen);
+        if (W[i] > 0) { seen = true; }
+      });
       dots.forEach(function (d, i) {
         d.classList.toggle('is-active', i === n);
         d.setAttribute('aria-selected', i === n ? 'true' : 'false');

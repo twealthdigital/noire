@@ -32,6 +32,63 @@
 
   document.addEventListener('noire:get-started', goHome);
 
+  /* ---------- Banner carousel ---------- */
+
+  (function () {
+    var track  = document.getElementById('heroTrack');
+    if (!track) { return; }
+    var slides = Array.prototype.slice.call(track.querySelectorAll('.slide'));
+    var dots   = Array.prototype.slice.call(document.querySelectorAll('#heroDots .dot'));
+    var cur = 0, swiped = false;
+
+    function go(n) {
+      n = Math.max(0, Math.min(slides.length - 1, n));
+      cur = n;
+      slides.forEach(function (s, i) {
+        var on = i === n;
+        s.classList.toggle('is-active', on);
+        if (on) { s.removeAttribute('role'); s.removeAttribute('tabindex'); }
+        else    { s.setAttribute('role', 'button'); s.setAttribute('tabindex', '0'); }
+      });
+      dots.forEach(function (d, i) {
+        d.classList.toggle('is-active', i === n);
+        d.setAttribute('aria-selected', i === n ? 'true' : 'false');
+      });
+    }
+
+    slides.forEach(function (s, i) {
+      s.addEventListener('click', function (e) {
+        if (i !== cur) { e.preventDefault(); go(i); }
+      });
+      s.addEventListener('keydown', function (e) {
+        if (i !== cur && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); go(i); }
+      });
+    });
+
+    dots.forEach(function (d, i) {
+      d.addEventListener('click', function () { go(i); });
+    });
+
+    /* swipe left / right */
+    var sx = null, sy = 0;
+    track.addEventListener('pointerdown', function (e) { sx = e.clientX; sy = e.clientY; swiped = false; });
+    track.addEventListener('pointerup', function (e) {
+      if (sx === null) { return; }
+      var dx = e.clientX - sx, dy = e.clientY - sy;
+      sx = null;
+      if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        swiped = true;
+        go(cur + (dx < 0 ? 1 : -1));
+      }
+    });
+    track.addEventListener('pointercancel', function () { sx = null; });
+    track.addEventListener('click', function (e) {          /* a swipe is not a tap */
+      if (swiped) { e.stopPropagation(); e.preventDefault(); swiped = false; }
+    }, true);
+
+    go(0);
+  })();
+
   /* ---------- Story ---------- */
 
   if (!story) { return; }

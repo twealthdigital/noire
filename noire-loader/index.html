@@ -10,7 +10,7 @@
   <title>NOIRÉ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/loader.css">
   <link rel="stylesheet" href="css/onboarding.css">
   <link rel="stylesheet" href="css/home.css">
@@ -55,17 +55,61 @@
           </button>
         </form>
 
-        <section class="banner home__item" style="--i:2" aria-label="New arrivals">
-          <img class="banner__img" src="assets/banner.jpg" alt="" decoding="async">
-          <button class="banner__open" id="openStory" type="button" aria-label="Open story"></button>
-          <div class="banner__content">
-            <p class="banner__eyebrow">New arrivals</p>
-            <h2 class="banner__title">Timeless<br>Looks</h2>
-            <p class="banner__text">Fashion that<br>moves with you</p>
-            <button class="banner__btn" id="shopNow" type="button">
-              <span>Shop Now</span>
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </button>
+        <section class="hero home__item" style="--i:2" aria-label="Featured collections">
+          <div class="hero__track" id="heroTrack">
+
+            <!-- 1 -->
+            <article class="slide is-active" data-i="0" aria-label="Timeless Looks"
+                     style="--bg:#7a0a2e; --ink:#fff; --btn-bg:#fff; --btn-ink:#5a0019">
+              <div class="slide__inner">
+                <img class="slide__img slide__img--lady" src="assets/banner.jpg" alt="" decoding="async">
+                <button class="slide__open" id="openStory" type="button" aria-label="Open story"></button>
+                <div class="slide__content">
+                  <h2 class="slide__title">Timeless<br>Looks</h2>
+                  <button class="slide__btn" id="shopNow" type="button">
+                    <span>Shop Now</span>
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 2 -->
+            <article class="slide" data-i="1" aria-label="Carry the statement"
+                     style="--bg:linear-gradient(135deg,#2a2928,#4b4a49); --ink:#fff; --btn-bg:#fff; --btn-ink:#2a2928">
+              <div class="slide__inner">
+                <img class="slide__img slide__img--bag" src="assets/onboarding.jpg" alt="" decoding="async">
+                <div class="slide__content">
+                  <h2 class="slide__title">Carry the<br>statement</h2>
+                  <button class="slide__btn" type="button">
+                    <span>Shop Bags</span>
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- 3 -->
+            <article class="slide" data-i="2" aria-label="Quiet Luxury"
+                     style="--bg:#eadbc8; --ink:#5a0019; --btn-bg:#5a0019; --btn-ink:#fff">
+              <div class="slide__inner">
+                <div class="slide__img slide__img--aura" role="img" aria-label=""></div>
+                <div class="slide__content">
+                  <h2 class="slide__title">Quiet<br>Luxury</h2>
+                  <button class="slide__btn" type="button">
+                    <span>Explore</span>
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+          </div>
+
+          <div class="hero__dots" id="heroDots" role="tablist" aria-label="Choose banner">
+            <button class="dot is-active" type="button" role="tab" aria-selected="true"  aria-label="Banner 1"></button>
+            <button class="dot"           type="button" role="tab" aria-selected="false" aria-label="Banner 2"></button>
+            <button class="dot"           type="button" role="tab" aria-selected="false" aria-label="Banner 3"></button>
           </div>
         </section>
 

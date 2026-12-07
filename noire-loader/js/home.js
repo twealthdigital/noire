@@ -171,6 +171,18 @@
     });
     start();
 
+    /* product filters */
+    var chips = document.querySelectorAll('#chips .chip');
+    Array.prototype.forEach.call(chips, function (chip) {
+      chip.addEventListener('click', function () {
+        var f = chip.getAttribute('data-f');
+        Array.prototype.forEach.call(chips, function (c) { c.setAttribute('aria-pressed', String(c === chip)); });
+        Array.prototype.forEach.call(document.querySelectorAll('#pgrid .pcard'), function (card) {
+          card.hidden = f !== 'all' && card.getAttribute('data-tags').split(' ').indexOf(f) < 0;
+        });
+      });
+    });
+
     /* hearts */
     Array.prototype.forEach.call(document.querySelectorAll('.pcard__fav'), function (b) {
       b.addEventListener('click', function () {

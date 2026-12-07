@@ -10,7 +10,7 @@
 
   var HOLD_AFTER_LID = 550;      // ms to admire the finished logo
   var MIN_REDUCED    = 1400;     // ms for reduced-motion users
-  var FADE_MS        = 800;      // matches the CSS transition
+  var FADE_MS        = 1050;      // matches the CSS transition
 
   var root   = document.documentElement;
   var loader = document.getElementById('loader');

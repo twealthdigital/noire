@@ -54,7 +54,12 @@ html.is-loading body {
   color: var(--ink);
   overflow: hidden;
   opacity: 1;
-  transition: opacity .75s cubic-bezier(.4, 0, .2, 1), visibility 0s linear .75s;
+  transform: translate3d(0, 0, 0);
+  will-change: transform, opacity;
+  transition:
+    transform 1s cubic-bezier(.65, 0, .25, 1),
+    opacity 1s cubic-bezier(.4, 0, .6, 1),
+    visibility 0s linear 1s;
   /* keep the logo clear of notch / home indicator */
   padding:
     env(safe-area-inset-top, 0px)
@@ -64,7 +69,8 @@ html.is-loading body {
 }
 
 .loader.is-leaving {
-  opacity: 0;
+  transform: translate3d(-100%, 0, 0);   /* swipe off to the left */
+  opacity: 0;                            /* ...fading as it goes */
   visibility: hidden;
   pointer-events: none;
 }
@@ -75,10 +81,11 @@ html.is-loading body {
   width: 100%;
   /* optical centring: logo sits a touch above true centre */
   transform: translateY(-1.5%);
-  transition: transform .75s cubic-bezier(.4, 0, .2, 1);
+  transition: transform 1s cubic-bezier(.65, 0, .25, 1);
 }
 
-.loader.is-leaving .loader__stage { transform: translateY(-1.5%) scale(.97); }
+/* logo trails the screen slightly for a smoother, layered swipe */
+.loader.is-leaving .loader__stage { transform: translate3d(-14%, -1.5%, 0); }
 
 .logo {
   display: block;

@@ -98,7 +98,7 @@
     go(0);
   })();
 
-  /* ---------- Categories: auto moving valley carousel ---------- */
+  /* ---------- Categories: auto moving valley carousel (3 in view) ---------- */
 
   (function () {
     var box   = document.getElementById('cats');
@@ -106,22 +106,22 @@
     if (!box || !track) { return; }
 
     var items = Array.prototype.slice.call(track.children);
-    var n = items.length, cur = 0, step = 80, timer = null;
+    var n = items.length, cur = 0, step = 108, timer = null;
     var AUTO_MS = 2300;
 
     function measure() {
-      step = Math.max(62, Math.min(86, box.clientWidth / 4.6));
+      step = Math.max(92, Math.min(124, box.clientWidth * .31));
     }
 
     function place() {
       items.forEach(function (el, i) {
-        var d  = i - cur;
-        d = (((d + n / 2) % n) + n) % n - n / 2;       /* shortest way round */
-        var g  = Math.exp(-d * d / 2.2);               /* 1 in the centre, falls off smoothly */
+        var d = i - cur;
+        d = (((d + n / 2) % n) + n) % n - n / 2;           /* shortest way round */
         var ad = Math.abs(d);
-        var o  = ad > 2.5 ? 0 : .42 + .58 * Math.exp(-d * d / 3.2);
+        var g  = Math.exp(-d * d / .8);                    /* 1 in the centre, drops fast */
+        var o  = ad > 1.5 ? 0 : .62 + .38 * Math.exp(-d * d / 1.4);
 
-        el.style.transform = 'translate3d(' + (d * step).toFixed(1) + 'px,' + (24 * g).toFixed(1) + 'px,0) scale(' + (.78 + .57 * g).toFixed(3) + ')';
+        el.style.transform = 'translate3d(' + (d * step).toFixed(1) + 'px,' + (22 * g).toFixed(1) + 'px,0) scale(' + (.82 + .4 * g).toFixed(3) + ')';
         el.style.opacity = o.toFixed(2);
         el.style.zIndex = String(10 - Math.round(ad));
         el.style.pointerEvents = o === 0 ? 'none' : '';
@@ -164,6 +164,45 @@
         b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
       });
     });
+  })();
+
+  /* ---------- Safe area fade: follows the background under it ---------- */
+
+  (function () {
+    var fade = document.getElementById('safeFade');
+    var shop = document.getElementById('shop');
+    if (!fade || !shop) { return; }
+
+    var CREAM = [243, 227, 218];
+    var W0 = [122, 10, 46], W1 = [90, 0, 25], W2 = [61, 0, 15];   /* the wine gradient stops */
+    var ticking = false;
+
+    function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+    function mix(a, b, t) {
+      return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+    }
+    function wineAt(f) { return f < .4 ? mix(W0, W1, f / .4) : mix(W1, W2, (f - .4) / .6); }
+
+    function update() {
+      ticking = false;
+      var h       = fade.offsetHeight || 68;
+      var top     = shop.getBoundingClientRect().top;        /* shop top, from the screen top */
+      var w       = clamp((h - top) / h, 0, 1);              /* 0 cream ... 1 fully on the wine */
+      var f       = clamp((h * .5 - top) / shop.offsetHeight, 0, 1);
+      var c       = mix(CREAM, wineAt(f), w);
+      var rgb     = Math.round(c[0]) + ',' + Math.round(c[1]) + ',' + Math.round(c[2]);
+      fade.style.setProperty('--fc',  'rgb(' + rgb + ')');
+      fade.style.setProperty('--fc0', 'rgba(' + rgb + ',0)');
+    }
+
+    function onScroll() {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+    }
+
+    home.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    document.addEventListener('noire:get-started', function () { fade.classList.add('is-on'); });
+    update();
   })();
 
   /* ---------- Story ---------- */

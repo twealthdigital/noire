@@ -98,106 +98,256 @@
           </div>
         </section>
 
-      </div>
-      <!-- Shop: categories + featured products (wine) -->
-      <div class="shop" id="shop">
-        <div class="shop__inner">
 
-          <div class="sec-head">
+        <div class="home__item" style="--i:3">
+          <div class="sec-head sec-head--cats">
             <h3 class="sec-title">Categories</h3>
             <a class="sec-link" href="#">See all</a>
           </div>
 
           <div class="cats" id="cats" aria-label="Categories">
             <ul class="cats__track" id="catsTrack">
-              <li class="cat"><button class="cat__tile" type="button" aria-label="Dresses"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3 8 9l-3 12h14L16 9l-1-6"/><path d="M8 9h8M9 3l1.5 2h3L15 3"/></svg></button><span class="cat__label">Dresses</span></li>
-              <li class="cat"><button class="cat__tile" type="button" aria-label="Tops"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4 3 7l2 4 3-1v10h8V10l3 1 2-4-5-3c-.5 1.5-2 2.5-4 2.5S8.5 5.5 8 4z"/></svg></button><span class="cat__label">Tops</span></li>
-              <li class="cat"><button class="cat__tile" type="button" aria-label="Bottoms"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l1 18h-4.5L12 9l-1.5 12H6z"/><path d="M7 7h10"/></svg></button><span class="cat__label">Bottoms</span></li>
-              <li class="cat"><button class="cat__tile" type="button" aria-label="Bags"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h14l1 12H4z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/></svg></button><span class="cat__label">Bags</span></li>
-              <li class="cat"><button class="cat__tile" type="button" aria-label="Footwear"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15v-3l5-1 3-4 2 2c1 2 3 3 7 4v3z"/><path d="M3 19h18"/></svg></button><span class="cat__label">Footwear</span></li>
-              <li class="cat"><button class="cat__tile" type="button" aria-label="Coats"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3l3 3 3-3 4 3v15h-5v-8h-4v8H5V6z"/></svg></button><span class="cat__label">Coats</span></li>
-              <li class="cat"><button class="cat__tile" type="button" aria-label="Jewelry"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="15" r="5"/><path d="M9.5 6.5 12 3l2.5 3.5L12 9z"/></svg></button><span class="cat__label">Jewelry</span></li>
+            <li class="cat"><button class="cat__tile" type="button" aria-label="Top Handle"><img src="assets/bags/icy.webp" alt="" decoding="async" draggable="false"></button><span class="cat__label">Top Handle</span></li>
+            <li class="cat"><button class="cat__tile" type="button" aria-label="Totes"><img src="assets/bags/teal.webp" alt="" decoding="async" draggable="false"></button><span class="cat__label">Totes</span></li>
+            <li class="cat"><button class="cat__tile" type="button" aria-label="Crocodile"><img src="assets/bags/croc.webp" alt="" decoding="async" draggable="false"></button><span class="cat__label">Crocodile</span></li>
+            <li class="cat"><button class="cat__tile" type="button" aria-label="Statement"><img src="assets/bags/mustard.webp" alt="" decoding="async" draggable="false"></button><span class="cat__label">Statement</span></li>
+            <li class="cat"><button class="cat__tile" type="button" aria-label="Classics"><img src="assets/bags/black.webp" alt="" decoding="async" draggable="false"></button><span class="cat__label">Classics</span></li>
+            <li class="cat"><button class="cat__tile" type="button" aria-label="Satchels"><img src="assets/bags/lavender.webp" alt="" decoding="async" draggable="false"></button><span class="cat__label">Satchels</span></li>
             </ul>
           </div>
+        </div>
 
-          <div class="sec-head sec-head--products">
-            <h3 class="sec-title">Featured Products</h3>
+      </div>
+
+      <!-- Shop (wine): top selling + new arrivals -->
+      <div class="shop" id="shop">
+        <div class="shop__inner">
+
+          <div class="sec-head">
+            <h3 class="sec-title">Top Selling</h3>
             <a class="sec-link" href="#">See all</a>
           </div>
+          <div class="hrow">
+            <article class="pcard">
+              <div class="pcard__media" style="--t1:#f1e9e2;--t2:#d8cbc0">
+                <img src="assets/bags/black.webp" alt="Black Quilted Handbag with Gold Chain" loading="lazy" decoding="async" draggable="false">
+                <button class="pcard__fav" type="button" aria-label="Save Black Quilted Handbag with Gold Chain" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg></button>
+              </div>
+              <h4 class="pcard__name">Black Quilted Handbag with Gold Chain</h4>
+              <div class="pcard__row">
+                <span class="pcard__prices"><span class="pcard__price">$890</span><s class="pcard__old">$1,040</s></span>
+                <button class="pcard__add" type="button" aria-label="Add Black Quilted Handbag with Gold Chain to bag"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+              </div>
+            </article>
+            <article class="pcard">
+              <div class="pcard__media" style="--t1:#daf1ee;--t2:#aedad5">
+                <img src="assets/bags/teal.webp" alt="Teal Handbag with Charms" loading="lazy" decoding="async" draggable="false">
+                <button class="pcard__fav" type="button" aria-label="Save Teal Handbag with Charms" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg></button>
+              </div>
+              <h4 class="pcard__name">Teal Handbag with Charms</h4>
+              <div class="pcard__row">
+                <span class="pcard__prices"><span class="pcard__price">$240</span></span>
+                <button class="pcard__add" type="button" aria-label="Add Teal Handbag with Charms to bag"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+              </div>
+            </article>
+            <article class="pcard">
+              <div class="pcard__media" style="--t1:#e6eefa;--t2:#c6d8f1">
+                <img src="assets/bags/icy.webp" alt="Icy Blue Structured Handbag" loading="lazy" decoding="async" draggable="false">
+                <button class="pcard__fav" type="button" aria-label="Save Icy Blue Structured Handbag" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg></button>
+              </div>
+              <h4 class="pcard__name">Icy Blue Structured Handbag</h4>
+              <div class="pcard__row">
+                <span class="pcard__prices"><span class="pcard__price">$310</span><s class="pcard__old">$380</s></span>
+                <button class="pcard__add" type="button" aria-label="Add Icy Blue Structured Handbag to bag"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+              </div>
+            </article>
+            <article class="pcard">
+              <div class="pcard__media" style="--t1:#fcefc6;--t2:#f0d27e">
+                <img src="assets/bags/mustard.webp" alt="Mustard Croc Handbag with Charms" loading="lazy" decoding="async" draggable="false">
+                <button class="pcard__fav" type="button" aria-label="Save Mustard Croc Handbag with Charms" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg></button>
+              </div>
+              <h4 class="pcard__name">Mustard Croc Handbag with Charms</h4>
+              <div class="pcard__row">
+                <span class="pcard__prices"><span class="pcard__price">$265</span><s class="pcard__old">$320</s></span>
+                <button class="pcard__add" type="button" aria-label="Add Mustard Croc Handbag with Charms to bag"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+              </div>
+            </article>
+            <article class="pcard">
+              <div class="pcard__media" style="--t1:#f0e3fb;--t2:#d9c2f1">
+                <img src="assets/bags/lavender.webp" alt="Lavender Satchel with Charms" loading="lazy" decoding="async" draggable="false">
+                <button class="pcard__fav" type="button" aria-label="Save Lavender Satchel with Charms" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg></button>
+              </div>
+              <h4 class="pcard__name">Lavender Satchel with Charms</h4>
+              <div class="pcard__row">
+                <span class="pcard__prices"><span class="pcard__price">$225</span></span>
+                <button class="pcard__add" type="button" aria-label="Add Lavender Satchel with Charms to bag"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+              </div>
+            </article>
+            <article class="pcard">
+              <div class="pcard__media" style="--t1:#d9e7fb;--t2:#a9c8f1">
+                <img src="assets/bags/croc.webp" alt="Pastel Blue Croc Handbag" loading="lazy" decoding="async" draggable="false">
+                <button class="pcard__fav" type="button" aria-label="Save Pastel Blue Croc Handbag" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg></button>
+              </div>
+              <h4 class="pcard__name">Pastel Blue Croc Handbag</h4>
+              <div class="pcard__row">
+                <span class="pcard__prices"><span class="pcard__price">$285</span></span>
+                <button class="pcard__add" type="button" aria-label="Add Pastel Blue Croc Handbag to bag"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+              </div>
+            </article>
+          </div>
 
-          <div class="pgrid">
-            <article class="pcard">
-              <div class="pcard__media">
-                <img src="assets/products/p1.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 55%">
-                <button class="pcard__fav" type="button" aria-label="Save Wine Top Handle Bag" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg></button>
+          <div class="sec-head sec-head--next">
+            <h3 class="sec-title">New Arrivals</h3>
+            <a class="sec-link" href="#">See all</a>
+          </div>
+          <div class="hrow">
+            <article class="pcard pcard--tall">
+              <div class="pcard__media" style="--t1:#d9e7fb;--t2:#a9c8f1">
+                <img src="assets/bags/croc.webp" alt="Pastel Blue Croc Handbag" loading="lazy" decoding="async" draggable="false">
+                <button class="pcard__fav" type="button" aria-label="Save Pastel Blue Croc Handbag" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg></button>
               </div>
-              <h4 class="pcard__name">Wine Top Handle Bag</h4>
+              <h4 class="pcard__name">Pastel Blue Croc Handbag</h4>
               <div class="pcard__row">
-                <span class="pcard__price">$520</span>
-                <button class="pcard__add" type="button" aria-label="Add Wine Top Handle Bag to bag"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+                <span class="pcard__prices"><span class="pcard__price">$285</span></span>
+                <button class="pcard__add" type="button" aria-label="Add Pastel Blue Croc Handbag to bag"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+              </div>
+            </article>
+            <article class="pcard pcard--tall">
+              <div class="pcard__media" style="--t1:#f0e3fb;--t2:#d9c2f1">
+                <img src="assets/bags/lavender.webp" alt="Lavender Satchel with Charms" loading="lazy" decoding="async" draggable="false">
+                <button class="pcard__fav" type="button" aria-label="Save Lavender Satchel with Charms" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg></button>
+              </div>
+              <h4 class="pcard__name">Lavender Satchel with Charms</h4>
+              <div class="pcard__row">
+                <span class="pcard__prices"><span class="pcard__price">$225</span></span>
+                <button class="pcard__add" type="button" aria-label="Add Lavender Satchel with Charms to bag"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+              </div>
+            </article>
+            <article class="pcard pcard--tall">
+              <div class="pcard__media" style="--t1:#e6eefa;--t2:#c6d8f1">
+                <img src="assets/bags/icy.webp" alt="Icy Blue Structured Handbag" loading="lazy" decoding="async" draggable="false">
+                <button class="pcard__fav" type="button" aria-label="Save Icy Blue Structured Handbag" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg></button>
+              </div>
+              <h4 class="pcard__name">Icy Blue Structured Handbag</h4>
+              <div class="pcard__row">
+                <span class="pcard__prices"><span class="pcard__price">$310</span><s class="pcard__old">$380</s></span>
+                <button class="pcard__add" type="button" aria-label="Add Icy Blue Structured Handbag to bag"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+              </div>
+            </article>
+            <article class="pcard pcard--tall">
+              <div class="pcard__media" style="--t1:#f1e9e2;--t2:#d8cbc0">
+                <img src="assets/bags/black.webp" alt="Black Quilted Handbag with Gold Chain" loading="lazy" decoding="async" draggable="false">
+                <button class="pcard__fav" type="button" aria-label="Save Black Quilted Handbag with Gold Chain" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg></button>
+              </div>
+              <h4 class="pcard__name">Black Quilted Handbag with Gold Chain</h4>
+              <div class="pcard__row">
+                <span class="pcard__prices"><span class="pcard__price">$890</span><s class="pcard__old">$1,040</s></span>
+                <button class="pcard__add" type="button" aria-label="Add Black Quilted Handbag with Gold Chain to bag"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+              </div>
+            </article>
+            <article class="pcard pcard--tall">
+              <div class="pcard__media" style="--t1:#fcefc6;--t2:#f0d27e">
+                <img src="assets/bags/mustard.webp" alt="Mustard Croc Handbag with Charms" loading="lazy" decoding="async" draggable="false">
+                <button class="pcard__fav" type="button" aria-label="Save Mustard Croc Handbag with Charms" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg></button>
+              </div>
+              <h4 class="pcard__name">Mustard Croc Handbag with Charms</h4>
+              <div class="pcard__row">
+                <span class="pcard__prices"><span class="pcard__price">$265</span><s class="pcard__old">$320</s></span>
+                <button class="pcard__add" type="button" aria-label="Add Mustard Croc Handbag with Charms to bag"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+              </div>
+            </article>
+            <article class="pcard pcard--tall">
+              <div class="pcard__media" style="--t1:#daf1ee;--t2:#aedad5">
+                <img src="assets/bags/teal.webp" alt="Teal Handbag with Charms" loading="lazy" decoding="async" draggable="false">
+                <button class="pcard__fav" type="button" aria-label="Save Teal Handbag with Charms" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg></button>
+              </div>
+              <h4 class="pcard__name">Teal Handbag with Charms</h4>
+              <div class="pcard__row">
+                <span class="pcard__prices"><span class="pcard__price">$240</span></span>
+                <button class="pcard__add" type="button" aria-label="Add Teal Handbag with Charms to bag"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+              </div>
+            </article>
+          </div>
+
+          <div class="sec-head sec-head--next">
+            <h3 class="sec-title">Trending Now</h3>
+            <a class="sec-link" href="#">See all</a>
+          </div>
+          <div class="hrow">
+            <article class="pcard">
+              <div class="pcard__media" style="--t1:#f0e3fb;--t2:#d9c2f1">
+                <img src="assets/bags/lavender.webp" alt="Lavender Satchel with Charms" loading="lazy" decoding="async" draggable="false">
+                <button class="pcard__fav" type="button" aria-label="Save Lavender Satchel with Charms" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg></button>
+              </div>
+              <h4 class="pcard__name">Lavender Satchel with Charms</h4>
+              <div class="pcard__row">
+                <span class="pcard__prices"><span class="pcard__price">$225</span></span>
+                <button class="pcard__add" type="button" aria-label="Add Lavender Satchel with Charms to bag"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
               </div>
             </article>
             <article class="pcard">
-              <div class="pcard__media">
-                <img src="assets/products/p2.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 60%">
-                <button class="pcard__fav" type="button" aria-label="Save Aura Leather Tote" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg></button>
+              <div class="pcard__media" style="--t1:#fcefc6;--t2:#f0d27e">
+                <img src="assets/bags/mustard.webp" alt="Mustard Croc Handbag with Charms" loading="lazy" decoding="async" draggable="false">
+                <button class="pcard__fav" type="button" aria-label="Save Mustard Croc Handbag with Charms" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg></button>
               </div>
-              <h4 class="pcard__name">Aura Leather Tote</h4>
+              <h4 class="pcard__name">Mustard Croc Handbag with Charms</h4>
               <div class="pcard__row">
-                <span class="pcard__price">$640</span>
-                <button class="pcard__add" type="button" aria-label="Add Aura Leather Tote to bag"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+                <span class="pcard__prices"><span class="pcard__price">$265</span><s class="pcard__old">$320</s></span>
+                <button class="pcard__add" type="button" aria-label="Add Mustard Croc Handbag with Charms to bag"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
               </div>
             </article>
             <article class="pcard">
-              <div class="pcard__media">
-                <img src="assets/products/p3.jpg" alt="" loading="lazy" decoding="async" style="object-position:60% 55%">
-                <button class="pcard__fav" type="button" aria-label="Save Mini Wine Handbag" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg></button>
+              <div class="pcard__media" style="--t1:#daf1ee;--t2:#aedad5">
+                <img src="assets/bags/teal.webp" alt="Teal Handbag with Charms" loading="lazy" decoding="async" draggable="false">
+                <button class="pcard__fav" type="button" aria-label="Save Teal Handbag with Charms" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg></button>
               </div>
-              <h4 class="pcard__name">Mini Wine Handbag</h4>
+              <h4 class="pcard__name">Teal Handbag with Charms</h4>
               <div class="pcard__row">
-                <span class="pcard__price">$380</span>
-                <button class="pcard__add" type="button" aria-label="Add Mini Wine Handbag to bag"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+                <span class="pcard__prices"><span class="pcard__price">$240</span></span>
+                <button class="pcard__add" type="button" aria-label="Add Teal Handbag with Charms to bag"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
               </div>
             </article>
             <article class="pcard">
-              <div class="pcard__media">
-                <img src="assets/products/p4.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 60%">
-                <button class="pcard__fav" type="button" aria-label="Save Noiré Everyday Tote" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg></button>
+              <div class="pcard__media" style="--t1:#f1e9e2;--t2:#d8cbc0">
+                <img src="assets/bags/black.webp" alt="Black Quilted Handbag with Gold Chain" loading="lazy" decoding="async" draggable="false">
+                <button class="pcard__fav" type="button" aria-label="Save Black Quilted Handbag with Gold Chain" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg></button>
               </div>
-              <h4 class="pcard__name">Noiré Everyday Tote</h4>
+              <h4 class="pcard__name">Black Quilted Handbag with Gold Chain</h4>
               <div class="pcard__row">
-                <span class="pcard__price">$295</span>
-                <button class="pcard__add" type="button" aria-label="Add Noiré Everyday Tote to bag"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+                <span class="pcard__prices"><span class="pcard__price">$890</span><s class="pcard__old">$1,040</s></span>
+                <button class="pcard__add" type="button" aria-label="Add Black Quilted Handbag with Gold Chain to bag"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
               </div>
             </article>
             <article class="pcard">
-              <div class="pcard__media">
-                <img src="assets/products/p5.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 40%">
-                <button class="pcard__fav" type="button" aria-label="Save Wide Leg Trouser" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg></button>
+              <div class="pcard__media" style="--t1:#d9e7fb;--t2:#a9c8f1">
+                <img src="assets/bags/croc.webp" alt="Pastel Blue Croc Handbag" loading="lazy" decoding="async" draggable="false">
+                <button class="pcard__fav" type="button" aria-label="Save Pastel Blue Croc Handbag" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg></button>
               </div>
-              <h4 class="pcard__name">Wide Leg Trouser</h4>
+              <h4 class="pcard__name">Pastel Blue Croc Handbag</h4>
               <div class="pcard__row">
-                <span class="pcard__price">$210</span>
-                <button class="pcard__add" type="button" aria-label="Add Wide Leg Trouser to bag"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+                <span class="pcard__prices"><span class="pcard__price">$285</span></span>
+                <button class="pcard__add" type="button" aria-label="Add Pastel Blue Croc Handbag to bag"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
               </div>
             </article>
             <article class="pcard">
-              <div class="pcard__media">
-                <img src="assets/products/p6.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 35%">
-                <button class="pcard__fav" type="button" aria-label="Save Sculpted Jumpsuit" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg></button>
+              <div class="pcard__media" style="--t1:#e6eefa;--t2:#c6d8f1">
+                <img src="assets/bags/icy.webp" alt="Icy Blue Structured Handbag" loading="lazy" decoding="async" draggable="false">
+                <button class="pcard__fav" type="button" aria-label="Save Icy Blue Structured Handbag" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg></button>
               </div>
-              <h4 class="pcard__name">Sculpted Jumpsuit</h4>
+              <h4 class="pcard__name">Icy Blue Structured Handbag</h4>
               <div class="pcard__row">
-                <span class="pcard__price">$340</span>
-                <button class="pcard__add" type="button" aria-label="Add Sculpted Jumpsuit to bag"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+                <span class="pcard__prices"><span class="pcard__price">$310</span><s class="pcard__old">$380</s></span>
+                <button class="pcard__add" type="button" aria-label="Add Icy Blue Structured Handbag to bag"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
               </div>
             </article>
           </div>
 
         </div>
       </div>
-
     </section>
+
+    <!-- Top safe area fade (follows the background colour under it) -->
+    <div class="safe-fade" id="safeFade" aria-hidden="true"></div>
 
     <!-- Story (opens from the banner) -->
     <div class="story" id="story" role="dialog" aria-modal="true" aria-label="NOIRÉ story" aria-hidden="true">

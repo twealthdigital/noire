@@ -13,7 +13,7 @@
   pd.hidden = true;
   pd.setAttribute('role', 'dialog');
   pd.setAttribute('aria-modal', 'true');
-  pd.innerHTML = '<div class="pd__bg"></div><div class="pd__stage"><img alt=""></div>' +
+  pd.innerHTML = '<div class="pd__bg"></div><div class="pd__stage"><div class="pd__wash"></div><img alt=""></div>' +
     '<button class="pd__round pd__back mag" type="button" aria-label="Back">‹</button>' +
     '<button class="pd__round pd__fav mag" type="button" aria-label="Save">♥</button>' +
     '<div class="pd__thumbs"></div><div class="pd__sheet"><h2 class="pd__name"></h2>' +
@@ -51,25 +51,29 @@
     });
   }
 
-  /* where the card image is, written as keyframes for the big stage */
+  /* the box where a contained image is really drawn */
+  function drawn(el) {
+    var r = el.getBoundingClientRect(), c = window.getComputedStyle(el);
+    var l = parseFloat(c.paddingLeft), t = parseFloat(c.paddingTop);
+    var w = r.width - l - parseFloat(c.paddingRight), h = r.height - t - parseFloat(c.paddingBottom);
+    var k = Math.min(w / el.naturalWidth, h / el.naturalHeight) || 0;
+    var dw = el.naturalWidth * k, dh = el.naturalHeight * k;
+    return { x: r.left + l + (w - dw) / 2, y: r.top + t + (h - dh) / 2, w: dw, left: r.left, top: r.top };
+  }
+
+  /* only the bag travels, with no background behind it */
   function frames(card) {
-    var a = $('.pcard__media', card).getBoundingClientRect(), b = stage.getBoundingClientRect();
-    return {
-      stage: [
-        { clipPath: 'inset(0 0 0 0 round 20px)', transformOrigin: '0 0', transform: 'translate(' + (a.left - b.left) + 'px,' + (a.top - b.top) + 'px) scale(' + (a.width / b.width) + ',' + (a.height / b.height) + ')' },
-        { clipPath: 'inset(0 0 0 0 round 0px)', transformOrigin: '0 0', transform: 'none' }
-      ],
-      /* counter-scale so the bag never stretches */
-      img: [
-        { transform: 'scale(' + Math.max(1, a.height / a.width * b.width / b.height) + ',' + Math.max(1, a.width / a.height * b.height / b.width) + ')' },
-        { transform: 'none' }
-      ]
-    };
+    var a = drawn($('.pcard__media img', card)), b = drawn(img), k = a.w / b.w || 1;
+    var x = a.x - b.left - k * (b.x - b.left), y = a.y - b.top - k * (b.y - b.top);
+    return [
+      { transformOrigin: '0 0', transform: 'translate(' + x + 'px,' + y + 'px) scale(' + k + ')' },
+      { transformOrigin: '0 0', transform: 'none' }
+    ];
   }
 
   function play(card, back) {
     var f = frames(card), opt = { duration: T.duration, easing: T.easing, direction: back ? 'reverse' : 'normal', fill: 'both' };
-    var list = [stage.animate(f.stage, opt), img.animate(f.img, opt),
+    var list = [img.animate(f, opt),
       $('.pd__bg', pd).animate([{ opacity: 0 }, { opacity: 1 }], opt),
       $('.pd__sheet', pd).animate([{ transform: 'translateY(105%)' }, { transform: 'none' }], opt)];
     $$('.pd__round, .pd__thumbs', pd).forEach(function (el) { list.push(el.animate([{ opacity: 0 }, { opacity: 1 }], opt)); });
@@ -80,12 +84,14 @@
     if (busy || !pd.hidden) { return; }
     busy = true;
     fill(card);
+    pd.classList.remove('is-there');
     pd.hidden = false;
-    $('.pcard__media', card).style.visibility = 'hidden';
+    $('.pcard__media img', card).style.visibility = 'hidden';
     window.history.pushState({ pd: 1 }, '');
-    play(card, false).then(function (list) {
+    (img.decode ? img.decode().catch(function () {}) : Promise.resolve()).then(function () { return play(card, false); }).then(function (list) {
       list.forEach(function (a) { a.cancel(); });
       busy = false;
+      pd.classList.add('is-there');
       $('.pd__back', pd).focus({ preventScroll: true });
     });
   }
@@ -94,14 +100,18 @@
     if (pd.hidden) { return; }
     busy = true;
     var card = current.offsetParent && !current.closest('[inert]') ? current : null;
-    cards.forEach(function (c) { $('.pcard__media', c).style.visibility = c === card ? 'hidden' : ''; });
+    cards.forEach(function (c) { $('.pcard__media img', c).style.visibility = c === card ? 'hidden' : ''; });
+    var faded = pd.classList.contains('is-there') && !calm ? 260 : 0;
+    pd.classList.remove('is-there');                 /* background leaves first */
     var done = function (list) {
       pd.hidden = true;
       (list || []).forEach(function (a) { a.cancel(); });
-      cards.forEach(function (c) { $('.pcard__media', c).style.visibility = ''; });
+      cards.forEach(function (c) { $('.pcard__media img', c).style.visibility = ''; });
       busy = false;
     };
-    if (card) { play(card, true).then(done); } else { pd.animate([{ opacity: 1 }, { opacity: 0 }], T).finished.then(function () { done(); }); }
+    window.setTimeout(function () {
+      if (card) { play(card, true).then(done); } else { pd.animate([{ opacity: 1 }, { opacity: 0 }], T).finished.then(function () { done(); }); }
+    }, faded);
   }
 
   var down = [0, 0];

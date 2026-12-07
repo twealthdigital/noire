@@ -2,8 +2,10 @@
 .pd { position: fixed; inset: 0; z-index: 30; display: flex; flex-direction: column; font-family: 'Jost', system-ui, sans-serif; color: #5a0019; }
 .pd[hidden] { display: none; }
 .pd__bg { position: absolute; inset: 0; background: #fbf7f3; }
-.pd__stage { position: relative; flex: 1 1 52%; min-height: 220px; overflow: hidden; background: linear-gradient(180deg, #fbf2ec 0%, #e6c3cb 55%, #b8687f 100%); }
-.pd__stage img { position: absolute; inset: 0; width: 100%; height: 100%; box-sizing: border-box; padding: calc(env(safe-area-inset-top, 0px) + 50px) 56px 40px; object-fit: contain; filter: drop-shadow(0 20px 18px rgba(60, 0, 20, .3)); }
+.pd__stage { position: relative; flex: 1 1 52%; min-height: 220px; }
+.pd__wash { position: absolute; inset: 0; background: linear-gradient(180deg, #fbf2ec 0%, #e6c3cb 55%, #b8687f 100%); opacity: 0; transition: opacity .5s ease; }
+.pd.is-there .pd__wash { opacity: 1; }          /* only once the bag has landed */
+.pd__stage img { z-index: 1; position: absolute; inset: 0; width: 100%; height: 100%; box-sizing: border-box; padding: calc(env(safe-area-inset-top, 0px) + 50px) 56px 40px; object-fit: contain; filter: drop-shadow(0 20px 18px rgba(60, 0, 20, .3)); }
 .pd__round { position: absolute; z-index: 2; top: calc(env(safe-area-inset-top, 0px) + 14px); display: grid; place-items: center; width: 42px; height: 42px; border: 0; border-radius: 50%; background: #fff; color: #5a0019; font-size: 22px; cursor: pointer; }
 .pd__back { left: 16px; } .pd__fav { right: 16px; }
 .pd__fav[aria-pressed="true"] { background: #7a0a2e; color: #fff; }

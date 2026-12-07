@@ -1,0 +1,29 @@
+/* product view: the tapped image grows into it */
+.pd { position: fixed; inset: 0; z-index: 30; display: flex; flex-direction: column; font-family: 'Jost', system-ui, sans-serif; color: #5a0019; }
+.pd[hidden] { display: none; }
+.pd__bg { position: absolute; inset: 0; background: #fbf7f3; }
+.pd__stage { position: relative; flex: 1 1 52%; min-height: 220px; overflow: hidden; background: linear-gradient(180deg, #fbf2ec 0%, #e6c3cb 55%, #b8687f 100%); }
+.pd__stage img { position: absolute; inset: 0; width: 100%; height: 100%; box-sizing: border-box; padding: calc(env(safe-area-inset-top, 0px) + 50px) 56px 40px; object-fit: contain; filter: drop-shadow(0 20px 18px rgba(60, 0, 20, .3)); }
+.pd__round { position: absolute; z-index: 2; top: calc(env(safe-area-inset-top, 0px) + 14px); display: grid; place-items: center; width: 42px; height: 42px; border: 0; border-radius: 50%; background: #fff; color: #5a0019; font-size: 22px; cursor: pointer; }
+.pd__back { left: 16px; } .pd__fav { right: 16px; }
+.pd__fav[aria-pressed="true"] { background: #7a0a2e; color: #fff; }
+.pd__thumbs { position: absolute; z-index: 2; right: 12px; top: calc(env(safe-area-inset-top, 0px) + 68px); display: grid; gap: 8px; }
+.pd__thumbs button { width: 46px; height: 46px; padding: 3px; border: 1px solid transparent; border-radius: 12px; background: rgba(255, 255, 255, .75); cursor: pointer; }
+.pd__thumbs img { width: 100%; height: 100%; object-fit: contain; }
+.pd__sheet { position: relative; margin-top: -26px; max-height: 55%; overflow-y: auto; border-radius: 28px 28px 0 0; background: #fff; padding: 22px 22px calc(18px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -10px 30px rgba(90, 0, 25, .14); }
+.pd__name { margin: 0; font: 700 27px/1.15 'Cormorant Garamond', Georgia, serif; }
+.pd__meta { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
+.pd__price { font-size: 23px; font-weight: 500; }
+.pd__text { margin: 10px 0 14px; font-size: 13.5px; line-height: 1.55; color: rgba(90, 0, 25, .7); }
+.pd__sizes { display: flex; gap: 8px; margin: 8px 0 16px; }
+.pd__size { height: 38px; padding: 0 16px; border: 0; border-radius: 999px; background: #f4e9e4; color: #5a0019; font: 500 13px 'Jost', sans-serif; cursor: pointer; }
+.pd__size[aria-pressed="true"] { background: #5a0019; color: #fff; }
+.pd__add { width: 100%; height: 56px; border: 0; border-radius: 999px; background: #7a0a2e; color: #fff; font: 500 16px 'Jost', sans-serif; cursor: pointer; box-shadow: 0 12px 24px rgba(122, 10, 46, .3); }
+.pcard__media { cursor: pointer; }
+
+/* magnet + press + ripple */
+.mag { transition: translate .25s cubic-bezier(.22, 1, .36, 1), scale .18s ease, background-color .25s ease; -webkit-tap-highlight-color: transparent; }
+.mag:active { scale: .93; }
+.rip { position: relative; overflow: hidden; }
+.rip__dot { position: absolute; width: 20px; height: 20px; margin: -10px; border-radius: 50%; background: currentColor; pointer-events: none; animation: rip .6s ease-out forwards; }
+@keyframes rip { from { opacity: .35; transform: scale(0); } to { opacity: 0; transform: scale(18); } }

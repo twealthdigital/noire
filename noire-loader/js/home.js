@@ -105,12 +105,22 @@
     var track = document.getElementById('catsTrack');
     if (!box || !track) { return; }
 
+    /* 4 real categories + a hidden second lap, so the loop never pops in view */
+    var real = Array.prototype.slice.call(track.children);
+    real.forEach(function (el) {
+      var copy = el.cloneNode(true);
+      copy.setAttribute('aria-hidden', 'true');
+      var cb = copy.querySelector('button');
+      if (cb) { cb.setAttribute('tabindex', '-1'); }
+      track.appendChild(copy);
+    });
+
     var items = Array.prototype.slice.call(track.children);
-    var n = items.length, cur = 0, step = 108, timer = null;
+    var n = items.length, cur = 0, step = 112, timer = null;
     var AUTO_MS = 2300;
 
     function measure() {
-      step = Math.max(92, Math.min(124, box.clientWidth * .31));
+      step = Math.max(98, Math.min(124, box.clientWidth * .32));
     }
 
     function place() {
@@ -118,10 +128,10 @@
         var d = i - cur;
         d = (((d + n / 2) % n) + n) % n - n / 2;           /* shortest way round */
         var ad = Math.abs(d);
-        var g  = Math.exp(-d * d / .8);                    /* 1 in the centre, drops fast */
-        var o  = ad > 1.5 ? 0 : .62 + .38 * Math.exp(-d * d / 1.4);
+        var g  = Math.exp(-d * d / .6);                    /* 1 in the centre, drops fast */
+        var o  = ad > 1.5 ? 0 : .8 + .2 * Math.exp(-d * d / 1.4);
 
-        el.style.transform = 'translate3d(' + (d * step).toFixed(1) + 'px,' + (22 * g).toFixed(1) + 'px,0) scale(' + (.82 + .4 * g).toFixed(3) + ')';
+        el.style.transform = 'translate3d(' + (d * step).toFixed(1) + 'px,' + (18 * g).toFixed(1) + 'px,0) scale(' + (.84 + .32 * g).toFixed(3) + ')';
         el.style.opacity = o.toFixed(2);
         el.style.zIndex = String(10 - Math.round(ad));
         el.style.pointerEvents = o === 0 ? 'none' : '';

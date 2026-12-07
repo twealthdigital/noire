@@ -509,7 +509,7 @@
   margin-top: -12px;                     /* the wash slips behind the panel */
   border-radius: 34px 34px 0 0;
   /* plain vertical gradient so the safe area fade can follow it exactly */
-  background: linear-gradient(180deg, #7a0a2e 0%, #5a0019 40%, #3d000f 100%);
+  background: linear-gradient(180deg, #7a0a2e 0%, #7d1235 28%, #a4536a 55%, #d6b0b8 78%, #f3e3da 100%);
   color: #f6e9e1;
 }
 
@@ -773,3 +773,10 @@
   .story, .story.is-open { transform: none; }
   .onb.is-leaving { transform: none; }
 }
+
+/* controls that sit on the faded part of the shop */
+.pcard__view { border: 1px solid rgba(122, 10, 46, .35); box-shadow: 0 6px 14px rgba(90, 0, 25, .16); }
+.pager button { background: rgba(255, 255, 255, .65); color: #5a0019; }
+.pager button[aria-current="page"] { background: #7a0a2e; color: #fff; }
+.ppage { padding-bottom: 16px; }          /* room for the button shadows */
+.pager { margin-top: 4px; }

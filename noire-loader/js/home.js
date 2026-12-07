@@ -253,14 +253,19 @@
     if (!fade || !shop) { return; }
 
     var CREAM = [243, 227, 218];
-    var W0 = [122, 10, 46], W1 = [90, 0, 25], W2 = [61, 0, 15];   /* the wine gradient stops */
+    var STOPS = [[0, [122, 10, 46]], [.28, [125, 18, 53]], [.55, [164, 83, 106]], [.78, [214, 176, 184]], [1, [243, 227, 218]]];
     var ticking = false;
 
     function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
     function mix(a, b, t) {
       return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
     }
-    function wineAt(f) { return f < .4 ? mix(W0, W1, f / .4) : mix(W1, W2, (f - .4) / .6); }
+    function wineAt(f) {
+      var i = 1;
+      while (i < STOPS.length - 1 && f > STOPS[i][0]) { i++; }
+      var p = STOPS[i - 1], q = STOPS[i];
+      return mix(p[1], q[1], (f - p[0]) / (q[0] - p[0]));
+    }
 
     function update() {
       ticking = false;

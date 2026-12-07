@@ -1,0 +1,458 @@
+/* ==========================================================
+   NOIRÉ — home page (hero section) + story viewer
+   ========================================================== */
+
+:root {
+  --cream-top: #f3e3da;
+  --cream-mid: #f8efe9;
+  --cream-low: #fbf7f3;
+  --wine-ink:  #5a0019;
+  --wine-dot:  #a3123f;
+}
+
+/* ---------- Page ---------- */
+
+.home {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  background: linear-gradient(180deg, var(--cream-top) 0%, var(--cream-mid) 38%, var(--cream-low) 100%);
+  color: var(--wine-ink);
+  font-family: 'Jost', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+
+  visibility: hidden;
+  opacity: 0;
+  transform: translate3d(9%, 0, 0);
+  pointer-events: none;
+}
+
+.home.is-in {
+  visibility: visible;
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  pointer-events: auto;
+  transition:
+    transform 1s cubic-bezier(.22, 1, .36, 1),
+    opacity .8s ease,
+    visibility 0s;
+}
+
+.home__inner {
+  max-width: 560px;
+  margin: 0 auto;
+  padding:
+    calc(16px + env(safe-area-inset-top, 0px))
+    max(20px, env(safe-area-inset-right, 0px))
+    calc(32px + env(safe-area-inset-bottom, 0px))
+    max(20px, env(safe-area-inset-left, 0px));
+}
+
+/* staggered rise-in */
+.home__item {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+}
+
+.home.is-in .home__item {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity .8s ease calc(.28s + var(--i, 0) * .11s),
+    transform 1s cubic-bezier(.22, 1, .36, 1) calc(.28s + var(--i, 0) * .11s);
+}
+
+/* ---------- Header ---------- */
+
+.home__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand { padding-top: 2px; }
+
+.brand__name {
+  margin: 0;
+  font-family: 'Cormorant Garamond', 'Times New Roman', Georgia, serif;
+  font-weight: 600;
+  font-size: 34px;
+  line-height: 1;
+  letter-spacing: .09em;
+  color: var(--wine-ink);
+}
+
+.brand__tag {
+  margin: 7px 0 0;
+  font-size: 8.5px;
+  font-weight: 500;
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  color: rgba(90, 0, 25, .55);
+}
+
+.bell {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--wine-ink);
+  box-shadow: 0 6px 20px rgba(90, 0, 25, .10);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .2s ease;
+}
+
+.bell:active { transform: scale(.94); }
+
+.bell__dot {
+  position: absolute;
+  top: 10px;
+  right: 11px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--wine-dot);
+  box-shadow: 0 0 0 2px #fff;
+}
+
+/* ---------- Search ---------- */
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 56px;
+  margin: 20px 0 0;
+  padding: 0 8px 0 20px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 8px 28px rgba(90, 0, 25, .08);
+  color: rgba(90, 0, 25, .75);
+}
+
+.search__icon { flex: none; }
+
+.search__input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font: 400 16px/1 'Jost', system-ui, sans-serif;   /* 16px stops iOS zoom */
+  color: var(--wine-ink);
+  -webkit-appearance: none;
+          appearance: none;
+}
+
+.search__input::placeholder { color: rgba(90, 0, 25, .45); }
+.search__input::-webkit-search-cancel-button { display: none; }
+
+.search__filter {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #f6ece6;
+  color: var(--wine-ink);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .2s ease;
+}
+
+.search__filter:active { transform: scale(.92); }
+
+/* ---------- Banner ---------- */
+
+.banner {
+  position: relative;
+  aspect-ratio: 1.62;
+  margin: 22px 0 0;
+  border-radius: 26px;
+  overflow: hidden;
+  background: #7a0a2e;
+  box-shadow: 0 20px 44px rgba(90, 0, 25, .24);
+  isolation: isolate;
+}
+
+.banner__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 100% 50%;
+  transform: scale(1.1);
+  transform-origin: 92% 38%;
+  z-index: 0;
+}
+
+/* whole card opens the story; CTA sits above it */
+.banner__open {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.banner__content {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 0 0 0 clamp(18px, 6vw, 28px);
+  max-width: 54%;
+  color: #fff;
+  pointer-events: none;                 /* taps fall through to the card */
+}
+
+.banner__eyebrow {
+  margin: 0 0 8px;
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .72);
+}
+
+.banner__title {
+  margin: 0 0 8px;
+  font-family: 'Cormorant Garamond', 'Times New Roman', Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(27px, 8.4vw, 36px);
+  line-height: .98;
+  letter-spacing: -.005em;
+}
+
+.banner__text {
+  margin: 0 0 16px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, .82);
+}
+
+.banner__btn {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 18px 0 20px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--wine-ink);
+  font: 500 12.5px/1 'Jost', system-ui, sans-serif;
+  letter-spacing: .06em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .25);
+  transition: transform .2s ease;
+}
+
+.banner__btn:active { transform: scale(.96); }
+
+/* ==========================================================
+   Story viewer (one full-screen image, progress bar on top)
+   ========================================================== */
+
+.story {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: #000;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+
+  visibility: hidden;
+  opacity: 0;
+  transform: scale(.94);
+  transition:
+    opacity .35s ease,
+    transform .45s cubic-bezier(.22, 1, .36, 1),
+    visibility 0s linear .45s;
+}
+
+.story.is-open {
+  visibility: visible;
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity .35s ease,
+    transform .45s cubic-bezier(.22, 1, .36, 1),
+    visibility 0s;
+}
+
+.story.is-dragging { transition: none; }
+
+/* colours sampled from the poster's own top and bottom edges,
+   so any extra screen space reads as part of the photo */
+.story__fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  pointer-events: none;
+}
+.story__fill--top {
+  top: 0;
+  background: linear-gradient(to right, #f2e3d0, #dfcbb5 50%, #cdb29a);
+}
+.story__fill--bottom {
+  bottom: 0;
+  background: linear-gradient(to right, #f2e7d3, #ebe7e3 50%, #d1b49b);
+}
+
+/* the poster is shown whole (never cropped); its top and bottom
+   edges dissolve into the fills above */
+.story__frame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(100vw, calc(100vh * 736 / 1308));
+  width: min(100vw, calc(100dvh * 736 / 1308));
+  aspect-ratio: 736 / 1308;
+  transform: translate(-50%, -50%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 5%, #000 95%, transparent 100%);
+          mask-image: linear-gradient(to bottom, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  pointer-events: none;
+}
+
+.story__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.story__shade {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: calc(120px + env(safe-area-inset-top, 0px));
+  background: linear-gradient(to bottom, rgba(0, 0, 0, .42), rgba(0, 0, 0, 0));
+  pointer-events: none;
+}
+
+.story__top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding:
+    calc(10px + env(safe-area-inset-top, 0px))
+    max(12px, env(safe-area-inset-right, 0px))
+    0
+    max(12px, env(safe-area-inset-left, 0px));
+}
+
+.story__bar {
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, .35);
+  overflow: hidden;
+}
+
+.story__bar i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: #fff;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+.story.is-open .story__bar i {
+  animation: story-fill var(--story-ms, 6000ms) linear forwards;
+}
+
+.story.is-paused .story__bar i { animation-play-state: paused; }
+
+@keyframes story-fill { to { transform: scaleX(1); } }
+
+.story__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.story__avatar {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--wine-ink);
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .85);
+}
+
+.story__avatar img { width: 150%; height: 150%; max-width: none; }
+
+.story__name {
+  font: 500 13.5px/1 'Jost', system-ui, sans-serif;
+  letter-spacing: .14em;
+  color: #fff;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, .45);
+}
+
+.story__close {
+  margin-left: auto;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  filter: drop-shadow(0 1px 6px rgba(0, 0, 0, .5));
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- Onboarding hands over to home ---------- */
+
+.onb.is-leaving {
+  transform: translate3d(-22%, 0, 0);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 1s cubic-bezier(.65, 0, .25, 1),
+    opacity .9s cubic-bezier(.4, 0, .6, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home,
+  .home__item { transform: none; }
+  .story, .story.is-open { transform: none; }
+  .onb.is-leaving { transform: none; }
+}

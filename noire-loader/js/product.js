@@ -136,15 +136,15 @@
     var r = el.getBoundingClientRect();
     var dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
     var near = Math.abs(dx) < r.width / 2 + reach && Math.abs(dy) < r.height / 2 + reach;
-    el.style.translate = near && !calm ? (dx * .18).toFixed(1) + 'px ' + (dy * .35).toFixed(1) + 'px' : '';
+    el.style.translate = near && !calm ? (dx * .07).toFixed(1) + 'px ' + (dy * .12).toFixed(1) + 'px' : '';
   }
   document.addEventListener('pointermove', function (e) {
-    if (e.pointerType !== 'touch') { $$('.mag').forEach(function (el) { pull(el, e, 36); }); }
+    if (e.pointerType !== 'touch') { $$('.pcard__view').forEach(function (el) { pull(el, e, 18); }); }
   });
   document.addEventListener('pointerdown', function (e) {
-    var el = e.target.closest('.mag');
+    var el = e.target.closest('.pcard__view, .rip');
     if (!el) { return; }
-    pull(el, e, 0);
+    if (el.classList.contains('pcard__view')) { pull(el, e, 0); }
     if (el.classList.contains('rip')) {
       var r = el.getBoundingClientRect(), dot = document.createElement('span');
       dot.className = 'rip__dot';
@@ -156,7 +156,7 @@
   });
   ['pointerup', 'pointercancel'].forEach(function (n) {
     document.addEventListener(n, function (e) {
-      if (e.pointerType === 'touch') { $$('.mag').forEach(function (el) { el.style.translate = ''; }); }
+      if (e.pointerType === 'touch') { $$('.pcard__view').forEach(function (el) { el.style.translate = ''; }); }
     });
   });
 })();

@@ -21,9 +21,9 @@
 .pd__add { width: 100%; height: 56px; border: 0; border-radius: 999px; background: #7a0a2e; color: #fff; font: 500 16px 'Jost', sans-serif; cursor: pointer; box-shadow: 0 12px 24px rgba(122, 10, 46, .3); }
 .pcard__media { cursor: pointer; }
 
-/* magnet + press + ripple */
+/* soft press + ripple (magnet is on View only) */
 .mag { transition: translate .25s cubic-bezier(.22, 1, .36, 1), scale .18s ease, background-color .25s ease; -webkit-tap-highlight-color: transparent; }
-.mag:active { scale: .93; }
+.mag:active { scale: .97; }
 .rip { position: relative; overflow: hidden; }
-.rip__dot { position: absolute; width: 20px; height: 20px; margin: -10px; border-radius: 50%; background: currentColor; pointer-events: none; animation: rip .6s ease-out forwards; }
-@keyframes rip { from { opacity: .35; transform: scale(0); } to { opacity: 0; transform: scale(18); } }
+.rip__dot { position: absolute; width: 20px; height: 20px; margin: -10px; border-radius: 50%; background: currentColor; pointer-events: none; animation: rip .45s ease-out forwards; }
+@keyframes rip { from { opacity: .14; transform: scale(0); } to { opacity: 0; transform: scale(10); } }

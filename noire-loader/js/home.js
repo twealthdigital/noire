@@ -171,15 +171,69 @@
     });
     start();
 
-    /* product filters */
+    /* product filters + sliding pages of 4 */
     var chips = document.querySelectorAll('#chips .chip');
+    var grid  = document.getElementById('pgrid');
+    var pager = document.getElementById('pager');
+    var all   = Array.prototype.slice.call(grid.querySelectorAll('.pcard'));
+    var strip = document.createElement('div');
+    var page = 0, count = 1, sx = null, sy = 0;
+    strip.className = 'ptrack';
+
+    function btn(text, label, to, off, current) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = text;
+      b.setAttribute('aria-label', label);
+      b.disabled = off;
+      if (current) { b.setAttribute('aria-current', 'page'); }
+      b.addEventListener('click', function () { show(to); });
+      pager.appendChild(b);
+    }
+
+    function show(p) {
+      page = Math.max(0, Math.min(count - 1, p));
+      strip.style.transform = 'translate3d(' + (-100 * page) + '%,0,0)';
+      Array.prototype.forEach.call(strip.children, function (el, i) { el.inert = i !== page; });
+      pager.textContent = '';
+      pager.hidden = count < 2;
+      btn('‹', 'Previous page', page - 1, page === 0);
+      for (var i = 0; i < count; i++) { btn(String(i + 1), 'Page ' + (i + 1), i, false, i === page); }
+      btn('›', 'Next page', page + 1, page === count - 1);
+    }
+
+    function build(f) {
+      var list = all.filter(function (card) {
+        return f === 'all' || card.getAttribute('data-tags').split(' ').indexOf(f) >= 0;
+      });
+      strip.textContent = '';
+      count = Math.max(1, Math.ceil(list.length / 4));
+      for (var i = 0; i < count; i++) {
+        var el = document.createElement('div');
+        el.className = 'ppage';
+        list.slice(i * 4, i * 4 + 4).forEach(function (card) { el.appendChild(card); });
+        strip.appendChild(el);
+      }
+      show(0);
+    }
+
+    grid.textContent = '';
+    grid.appendChild(strip);
+    build('all');
+
+    /* swipe left / right */
+    grid.addEventListener('pointerdown', function (e) { sx = e.clientX; sy = e.clientY; });
+    grid.addEventListener('pointerup', function (e) {
+      if (sx === null) { return; }
+      var dx = e.clientX - sx;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(e.clientY - sy)) { show(page + (dx < 0 ? 1 : -1)); }
+      sx = null;
+    });
+
     Array.prototype.forEach.call(chips, function (chip) {
       chip.addEventListener('click', function () {
-        var f = chip.getAttribute('data-f');
         Array.prototype.forEach.call(chips, function (c) { c.setAttribute('aria-pressed', String(c === chip)); });
-        Array.prototype.forEach.call(document.querySelectorAll('#pgrid .pcard'), function (card) {
-          card.hidden = f !== 'all' && card.getAttribute('data-tags').split(' ').indexOf(f) < 0;
-        });
+        build(chip.getAttribute('data-f'));
       });
     });
 

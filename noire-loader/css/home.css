@@ -535,18 +535,25 @@
 .chips::-webkit-scrollbar { display: none; }
 .chip { flex: none; height: 36px; padding: 0 18px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, .12); color: #f6e9e1; font: 500 12.5px/1 'Jost', system-ui, sans-serif; cursor: pointer; }
 .chip[aria-pressed="true"] { background: #fbf2ec; color: #5a0019; }
-.pgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; margin-top: 14px; padding: 0 20px; }
-.pcard[hidden] { display: none; }
-.pcard__media { position: relative; aspect-ratio: 1 / 1.32; border-radius: 20px; overflow: hidden; background: var(--t); }
-.pcard__media img { width: 100%; height: 100%; padding: 12px; box-sizing: border-box; object-fit: contain; filter: drop-shadow(0 12px 10px rgba(60, 0, 20, .28)); pointer-events: none; }
+.pgrid { margin-top: 14px; overflow: hidden; touch-action: pan-y; }
+.ptrack { display: flex; transition: transform .6s cubic-bezier(.45, 0, .2, 1); }
+.ppage { flex: 0 0 100%; box-sizing: border-box; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; gap: 16px 12px; padding: 0 20px; }
+.pcard__media { position: relative; aspect-ratio: 1 / 1.34; margin-bottom: 8px; border-radius: 20px; overflow: hidden; background: linear-gradient(180deg, #fbf2ec 0%, #e6c3cb 55%, #b8687f 100%); }
+.pcard__media img { width: 100%; height: 100%; padding: 14px 10px 56px; box-sizing: border-box; object-fit: contain; filter: drop-shadow(0 12px 10px rgba(60, 0, 20, .28)); pointer-events: none; }
+.pcard__info { position: absolute; left: 0; right: 0; bottom: 0; padding: 30px 12px 11px; color: #fff; background: linear-gradient(to top, rgba(61, 0, 15, .92) 0%, rgba(90, 0, 25, .7) 55%, rgba(90, 0, 25, 0) 100%); }
 .pcard__fav { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: #fff; color: #5a0019; cursor: pointer; }
 .pcard__fav[aria-pressed="true"] svg { fill: currentColor; }
-.pcard__price { position: absolute; right: 8px; bottom: 8px; padding: 6px 10px; border-radius: 999px; background: #3d000f; color: #fff; font: 500 12px/1 'Jost', system-ui, sans-serif; }
-.pcard__row { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 9px; }
-.pcard__name { margin: 0; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 500 13px/1.3 'Jost', system-ui, sans-serif; color: #fbeee6; }
-.pcard__rate { flex: none; font: 400 12px/1 'Jost', system-ui, sans-serif; }
+.pcard__name { margin: 0 0 5px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 500 13px/1.3 'Jost', system-ui, sans-serif; }
+.pcard__row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.pcard__price { font: 500 14px/1 'Jost', system-ui, sans-serif; }
+.pcard__rate { font: 400 12px/1 'Jost', system-ui, sans-serif; }
 .pcard__rate b { color: #e8c27a; }
-.pcard__type { margin: 3px 0 9px; font: 400 11.5px/1.2 'Jost', system-ui, sans-serif; color: rgba(246, 233, 225, .65); }
+.pager { display: flex; justify-content: center; align-items: center; gap: 4px; margin-top: 18px; }
+.pager[hidden] { display: none; }
+.pager button { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .12); color: #fbeee6; font: 500 13px/1 'Jost', system-ui, sans-serif; cursor: pointer; transition: background .4s ease, color .4s ease, opacity .3s ease; }
+.pager button[aria-current="page"] { background: #fbf2ec; color: #5a0019; }
+.pager button:disabled { opacity: .35; cursor: default; }
+@media (prefers-reduced-motion: reduce) { .ptrack { transition: none; } }
 .pcard__view { width: 100%; height: 36px; border: 0; border-radius: 999px; background: #fbf2ec; color: #5a0019; font: 500 13px/1 'Jost', system-ui, sans-serif; cursor: pointer; }
 
 /* ----- fade + blur over the top safe area; colour is set from JS ----- */

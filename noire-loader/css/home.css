@@ -10,8 +10,9 @@
   --wine-dot:  #a3123f;
 
   /* Space reserved for the status bar / Dynamic Island.
-     Real phones report it through env(); simulators and many browsers
-     report 0, so a minimum keeps the content clear of the notch area. */
+     js/safearea.js overrides this at runtime: if the device reports a safe
+     area the header sits right below it (moves up); if not, it stays at the
+     original 52px. This CSS value is only the fallback before/without JS. */
   --safe-top: max(env(safe-area-inset-top, 0px), 52px);
 }
 

@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/noire-loader/",
+      "permanent": false
+    }
+  ]
+}

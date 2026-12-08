@@ -28,7 +28,7 @@
 
 .exp__inner { position: relative; max-width: 560px; margin: 0 auto; }
 
-.exp__stage { position: relative; height: clamp(360px, 108vw, 470px); }
+.exp__stage { position: relative; height: clamp(380px, 120vw, 520px); }
 
 /* ---------- the bag: centred in the wine part, bottom edge just above the words ---------- */
 
@@ -38,7 +38,7 @@
   left: 0;                                   /* full bleed: no gap at the top or the sides */
   right: 0;
   top: 0;
-  height: 80%;
+  height: 100%;                              /* the photo runs the whole card; its own soft fade melts it into the cream behind the words */
 }
 .exp__pic {
   position: absolute;
@@ -54,10 +54,13 @@
   -webkit-user-drag: none;
   user-select: none;
 }
-.exp__pic--full {                            /* lady + bag photos: big, edge to edge, no fade */
+.exp__pic--full {                            /* lady + bag photos: big, edge to edge */
   padding: 0;
   object-fit: cover;
-  object-position: 50% 100%;
+  object-position: 50% 0;
+  /* long smooth fade of the dress into the cream under the bag (eased stops, no visible edge) */
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 56.5%, rgba(0,0,0,.93) 59%, rgba(0,0,0,.78) 62%, rgba(0,0,0,.58) 65.5%, rgba(0,0,0,.38) 69%, rgba(0,0,0,.2) 73%, rgba(0,0,0,.08) 77%, transparent 81%);
+          mask-image: linear-gradient(180deg, #000 0%, #000 56.5%, rgba(0,0,0,.93) 59%, rgba(0,0,0,.78) 62%, rgba(0,0,0,.58) 65.5%, rgba(0,0,0,.38) 69%, rgba(0,0,0,.2) 73%, rgba(0,0,0,.08) 77%, transparent 81%);
 }
 .exp__pic.is-on { opacity: 1; }
 
@@ -68,7 +71,7 @@
   z-index: 3;                                /* the words sit in front of the bag's lowest edge */
   left: 10px;
   right: 10px;
-  bottom: 16px;
+  bottom: 14px;
   display: grid;                             /* every headline sits in the same cell, so height = tallest one */
   align-items: end;
   pointer-events: none;
@@ -87,13 +90,14 @@
   margin: 0;
   text-align: center;
   text-wrap: balance;
-  font: italic 700 clamp(46px, 15.5vw, 80px)/.95 'Cormorant Garamond', Georgia, serif;
+  font: italic 700 clamp(56px, 19.5vw, 100px)/.92 'Cormorant Garamond', Georgia, serif;
+  -webkit-text-stroke: .02em currentColor;   /* extra weight: bold, not thin */
   letter-spacing: .005em;
   color: #5a0019;
   transform: skewX(-6deg);                   /* extra slant on top of the italic */
   transform-origin: 50% 100%;
 }
-.exp__title em { font-style: italic; font-weight: 600; color: #a4782f; }
+.exp__title em { font-style: italic; font-weight: 700; color: #94691f; }
 .exp__w { display: inline-block; }
 
 /* each word rises in with a small stagger, and slips away upward */

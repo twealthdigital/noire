@@ -44,6 +44,19 @@
       ripple.className = 'ripple';
       ripple.setAttribute('aria-hidden', 'true');
       slide.appendChild(ripple);
+
+      var wasClosed = false;
+      slide.addEventListener('pointerdown', function () { wasClosed = !slide.classList.contains('is-active'); }, true);
+      slide.addEventListener('click', function (e) {
+        if (!wasClosed) { return; }
+        wasClosed = false;
+        var r = slide.getBoundingClientRect(), dot = document.createElement('span');
+        dot.className = 'tap-burst';
+        dot.style.left = (e.clientX - r.left) + 'px';
+        dot.style.top = (e.clientY - r.top) + 'px';
+        slide.appendChild(dot);
+        window.setTimeout(function () { dot.remove(); }, 750);
+      }, true);
     });
     var dots   = Array.prototype.slice.call(document.querySelectorAll('#heroDots .dot'));
     var cur = 0, swiped = false;

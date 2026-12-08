@@ -64,7 +64,7 @@
   position: absolute;
   z-index: 3;                                /* in front of the overlay */
   top: 30px;
-  bottom: 18px;
+  bottom: 34px;
   left: 18px;
   right: 14px;
   display: grid;                             /* every line sits in the same cell, so height = tallest one */
@@ -102,7 +102,8 @@
 .exp__text {
   margin: auto 0 0;                          /* pushed down to the bottom of the card */
   text-align: left;                          /* lines up with the headline */
-  font: 600 15px/1.4 'Jost', sans-serif;
+  max-width: 26ch;
+  font: 600 19px/1.35 'Jost', sans-serif;
   color: #5a0019;
 }
 

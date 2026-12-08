@@ -41,3 +41,6 @@
 .bagsheet__foot strong { font-size: 20px; }
 .bagsheet .bagsheet__foot button { width: 100%; height: 54px; background: #7a0a2e; color: #fff; font-size: 16px; }
 .bagsheet__foot[hidden] { display: none; }
+
+/* solid icons, no round backgrounds */
+.home__header .bell, .home__header .cartbtn, .topbar .bell, .topbar .cartbtn, .pd .pd__cart { background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; color: #5a0019; }

@@ -6,7 +6,7 @@
   var pd = document.querySelector('.pd');
   if (!header) { return; }
   var items = [];
-  var icon = '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12h11.2L21 7H6"/></svg><b></b>';
+  var icon = '<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M2 2.8a1.1 1.1 0 0 0 0 2.2h2.1l2.5 10.4a2 2 0 0 0 2 1.6h9a2 2 0 0 0 1.9-1.4L22 8a1.2 1.2 0 0 0-1.2-1.6H6.800L6 3.9a1.4 1.4 0 0 0-1.4-1.1z"/><circle cx="9" cy="20.3" r="1.8"/><circle cx="17.5" cy="20.3" r="1.8"/></svg><b></b>';
 
   function button(extra) {
     var b = document.createElement('button');
@@ -92,7 +92,9 @@
   }
   function closeSheet() { sheet.classList.remove('is-on'); }
   sheet.addEventListener('click', function (e) { if (e.target === sheet) { closeSheet(); } });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeSheet(); } });
+  window.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && sheet.classList.contains('is-on')) { e.stopPropagation(); closeSheet(); }   /* only the sheet */
+  }, true);
 
   /* drag the handle: up to expand, down to shrink or dismiss */
   var from = null, dy = 0, height = 0;

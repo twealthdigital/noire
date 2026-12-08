@@ -83,7 +83,7 @@
       setActive(name);
     }
   }
-  home.addEventListener('scroll', function () { if (!raf) { raf = window.requestAnimationFrame(spy); } }, { passive: true });
+  /* spy() and bar() both run from ONE animation frame per scroll burst (below) */
 
   /* pill on the hero, full bar once the hero has scrolled away (small gap so it doesn't flicker) */
   var hero = home.querySelector('.hero');
@@ -94,7 +94,11 @@
     if (!full && b < 160) { nav.classList.add('is-full'); }
     else if (full && b > 200) { nav.classList.remove('is-full'); }
   }
-  home.addEventListener('scroll', bar, { passive: true });
+  function onScroll() {
+    if (raf) { return; }
+    raf = window.requestAnimationFrame(function () { spy(); bar(); });
+  }
+  home.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', bar);
   bar();
 

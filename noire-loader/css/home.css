@@ -572,16 +572,6 @@
 
 .safe-fade.is-on { opacity: 1; }
 
-.safe-fade::before {                      /* soft blur, strongest at the very top */
-  content: '';
-  position: absolute;
-  inset: 0;
-  -webkit-backdrop-filter: blur(8px);
-          backdrop-filter: blur(8px);
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 100%);
-          mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 100%);
-}
-
 .safe-fade::after {                       /* colour of whatever is under it */
   content: '';
   position: absolute;
@@ -785,6 +775,7 @@
   background: radial-gradient(circle, rgba(255, 244, 232, 0) 44%, rgba(255, 244, 232, .22) 62%, rgba(255, 244, 232, .55) 69%, rgba(255, 244, 232, 0) 71%);
   animation: tap-ripple 2.2s cubic-bezier(.25, .6, .4, 1) infinite; }
 .slide.is-active .ripple { opacity: 0; transition: opacity .3s ease; }
+.slide.is-active .ripple::before, .slide.is-active .ripple::after { animation: none; }
 @keyframes tap-ripple { 0% { transform: scale(0); opacity: 1; } 60% { opacity: .8; } 100% { transform: scale(1.15); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .ripple { display: none; } }
 /* second wave, half a cycle later */

@@ -314,7 +314,7 @@
 
     var CREAM = [243, 227, 218];
     var STOPS = [[0, [122, 10, 46]], [.28, [125, 18, 53]], [.55, [164, 83, 106]], [.78, [214, 176, 184]], [1, [243, 227, 218]]];
-    var ticking = false;
+    var ticking = false, lastRgb = '';
 
     function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
     function mix(a, b, t) {
@@ -335,6 +335,8 @@
       var f       = clamp((h * .5 - top) / shop.offsetHeight, 0, 1);
       var c       = mix(CREAM, wineAt(f), w);
       var rgb     = Math.round(c[0]) + ',' + Math.round(c[1]) + ',' + Math.round(c[2]);
+      if (rgb === lastRgb) { return; }                       /* nothing changed: no style recalculation */
+      lastRgb = rgb;
       fade.style.setProperty('--fc',  'rgb(' + rgb + ')');
       fade.style.setProperty('--fc0', 'rgba(' + rgb + ',0)');
     }

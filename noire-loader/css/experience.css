@@ -35,26 +35,31 @@
 .exp__pics {
   position: absolute;
   z-index: 2;
-  left: 8%;
-  right: 8%;
-  top: 7%;
-  height: 62%;
+  left: 0;                                   /* full bleed: no gap at the top or the sides */
+  right: 0;
+  top: 0;
+  height: 80%;
 }
 .exp__pic {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  box-sizing: border-box;
+  padding: 7% 10% 0;                         /* plain product bags keep a little air */
   object-fit: contain;
-  object-position: 50% 100%;                 /* sits on the bottom of its box, close to the words */
+  object-position: 50% 100%;
   opacity: 0;
-  transform: scale(.96) translate3d(0, 10px, 0);
-  filter: drop-shadow(0 14px 18px rgba(18, 0, 5, .35));
-  transition: opacity .8s ease, transform 1s cubic-bezier(.22, 1, .36, 1);
+  transition: opacity .8s ease;
   -webkit-user-drag: none;
   user-select: none;
 }
-.exp__pic.is-on { opacity: 1; transform: none; }
+.exp__pic--full {                            /* lady + bag photos: big, edge to edge, no fade */
+  padding: 0;
+  object-fit: cover;
+  object-position: 50% 100%;
+}
+.exp__pic.is-on { opacity: 1; }
 
 /* ---------- the changing words: big, slanted, wide, bottom centre ---------- */
 

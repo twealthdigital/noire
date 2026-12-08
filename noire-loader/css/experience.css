@@ -4,74 +4,41 @@
    the lady with the bag on the right
    ========================================================== */
 
+.exp-head {
+  margin: 0;
+  padding: 6px 20px 16px;
+  background: #fbf7f3;
+  font: 700 27px/1.1 'Cormorant Garamond', Georgia, serif;
+  color: #5a0019;
+}
+
 .exp {
   position: relative;
-  margin-top: -14px;                       /* tucks under the rounded top like the shop panel */
-  border-radius: 34px 34px 0 0;
+  margin: 0 12px calc(104px + env(safe-area-inset-bottom, 0px));   /* cream strip below for the floating nav */
+  border-radius: 30px;
   overflow: hidden;
-  background:
-    radial-gradient(120% 60% at 100% 38%, rgba(220, 189, 142, .20), rgba(220, 189, 142, 0) 60%),
-    linear-gradient(180deg, #7a0a2e 0%, #5a0019 48%, #3d000f 100%);
+  background: linear-gradient(180deg, #7a0a2e 0%, #5a0019 55%, #3d000f 100%);
   color: #f6e9e1;
   font-family: 'Jost', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 
-.exp__inner {
-  position: relative;
-  max-width: 560px;
-  margin: 0 auto;
-  padding:
-    34px
-    0
-    calc(128px + env(safe-area-inset-bottom, 0px))    /* clears the floating nav */
-    max(20px, env(safe-area-inset-left, 0px));
-}
+.exp__inner { position: relative; max-width: 560px; margin: 0 auto; }
 
-.exp__eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 0 0 22px;
-  font: 500 11px/1 'Jost', sans-serif;
-  letter-spacing: .26em;
-  text-transform: uppercase;
-  color: #dcbd8e;
-}
-.exp__eyebrow::before { content: ''; width: 26px; height: 1px; background: currentColor; }
 
-.exp__stage {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
-  align-items: end;
-}
+.exp__stage { position: relative; }
 
-/* ---------- the lady (right) ---------- */
+/* ---------- the lady: big, right side, top of the panel to the bottom ---------- */
 
 .exp__lady {
   position: relative;
-  grid-column: 2;
-  grid-row: 1;
-  align-self: end;
-  margin-right: 0;
+  width: 76%;
+  margin-left: auto;
   line-height: 0;
 }
-.exp__lady::before {                         /* soft gold glow behind her */
-  content: '';
-  position: absolute;
-  left: 8%; right: -10%; bottom: 4%;
-  height: 78%;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(220, 189, 142, .34), rgba(220, 189, 142, 0));
-  filter: blur(6px);
-}
 .exp__lady img {
-  position: relative;
   display: block;
   width: 100%;
   height: auto;
-  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 72%, transparent 100%);
-          mask-image: linear-gradient(180deg, #000 0%, #000 72%, transparent 100%);   /* the cutout melts into the wine instead of ending in a hard edge */
   -webkit-user-drag: none;
   user-select: none;
 }
@@ -79,13 +46,12 @@
 /* ---------- the changing words (left) ---------- */
 
 .exp__copy {
-  grid-column: 1;
-  grid-row: 1;
+  position: absolute;
+  z-index: 2;
+  top: 38px;
+  left: 18px;
+  width: 46%;
   display: grid;                             /* every line sits in the same cell, so height = tallest one */
-  align-self: center;
-  padding-right: 6px;
-  position: relative;
-  z-index: 1;
 }
 .exp__item {
   grid-area: 1 / 1;
@@ -107,7 +73,7 @@
 
 .exp__title {
   margin: 0;
-  font: 700 clamp(32px, 9.8vw, 50px)/1 'Cormorant Garamond', Georgia, serif;
+  font: 700 clamp(28px, 8.4vw, 46px)/1 'Cormorant Garamond', Georgia, serif;
   letter-spacing: -.01em;
   color: #fbeee6;
 }
@@ -116,8 +82,8 @@
 
 .exp__text {
   margin: 16px 0 0;
-  max-width: 21ch;
-  font: 400 13.5px/1.6 'Jost', sans-serif;
+  max-width: 19ch;
+  font: 400 13px/1.55 'Jost', sans-serif;
   color: rgba(246, 233, 225, .78);
 }
 
@@ -149,9 +115,13 @@
 /* ---------- dots / progress ---------- */
 
 .exp__dots {
+  position: absolute;
+  z-index: 2;
+  left: 18px;
+  bottom: 18px;
   display: flex;
   gap: 8px;
-  margin: 26px 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -171,32 +141,6 @@
 .exp.is-paused .exp__dot.is-on::after { animation-play-state: paused; }
 @keyframes expFill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
-/* ---------- little words that drift along the bottom ---------- */
-
-.exp__marquee {
-  margin: 34px 0 0;
-  overflow: hidden;
-  border-top: 1px solid rgba(220, 189, 142, .25);
-  border-bottom: 1px solid rgba(220, 189, 142, .25);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-          mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-}
-.exp__rail {
-  display: flex;
-  width: max-content;
-  padding: 13px 0;
-  animation: expRail 26s linear infinite;
-}
-.exp__rail span {
-  flex: none;
-  padding: 0 18px;
-  font: italic 600 19px/1 'Cormorant Garamond', Georgia, serif;
-  color: #e9cfa0;
-  white-space: nowrap;
-}
-.exp__rail span::after { content: '✦'; margin-left: 36px; font-style: normal; font-size: 10px; color: rgba(220, 189, 142, .6); vertical-align: 2px; }
-@keyframes expRail { to { transform: translate3d(-50%, 0, 0); } }
-
 /* ---------- reveal when it scrolls into view ---------- */
 
 .exp__reveal { opacity: 0; transform: translate3d(0, 22px, 0); transition: opacity .9s ease, transform 1.1s cubic-bezier(.22, 1, .36, 1); }
@@ -209,7 +153,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .exp__rail { animation: none; }
   .exp__reveal { opacity: 1; transform: none; transition: none; }
   .exp__item.is-on .exp__tag,
   .exp__item.is-on .exp__w,

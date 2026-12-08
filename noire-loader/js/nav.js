@@ -76,6 +76,19 @@
   }
   home.addEventListener('scroll', function () { if (!raf) { raf = window.requestAnimationFrame(spy); } }, { passive: true });
 
+  /* pill on the hero, full bar once the hero has scrolled away (small gap so it doesn't flicker) */
+  var hero = home.querySelector('.hero');
+  function bar() {
+    if (!hero) { return; }
+    var b = hero.getBoundingClientRect().bottom;
+    var full = nav.classList.contains('is-full');
+    if (!full && b < 160) { nav.classList.add('is-full'); }
+    else if (full && b > 200) { nav.classList.remove('is-full'); }
+  }
+  home.addEventListener('scroll', bar, { passive: true });
+  window.addEventListener('resize', bar);
+  bar();
+
   /* step aside while the search field has the keyboard */
   home.addEventListener('focusin', function (e) { if (e.target === input) { nav.classList.add('is-typing'); } });
   home.addEventListener('focusout', function (e) { if (e.target === input) { nav.classList.remove('is-typing'); } });

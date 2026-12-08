@@ -29,7 +29,7 @@
   document.body.appendChild(pd);
 
   var stage = $('.pd__stage', pd), img = $('img', stage), add = $('.pd__add', pd);
-  var current = null, busy = false, timer = null, fail = null, started = 0;
+  var current = null, swapping = false, busy = false, timer = null, fail = null, started = 0;
   var origin = null;                      /* an image elsewhere (the categories page) the bag grows out of */
   var MIN_BUSY = 1300;                    /* the loader is always seen, even on a fast add */
 
@@ -56,10 +56,26 @@
       if (c === card) { b.setAttribute('aria-current', 'true'); }
       b.innerHTML = '<img alt="" src="' + $('.pcard__media img', c).src + '">';
       b.onclick = function () {
-        if (c === card) { return; }
-        if (origin) { origin.style.visibility = ''; origin = null; }
-        fill(c);
-        img.animate([{ opacity: 0, transform: 'scale(.92)' }, { opacity: 1, transform: 'none' }], T);
+        if (c === card || swapping) { return; }
+        swapping = true;
+        var dir = cards.indexOf(c) > cards.indexOf(card) ? 1 : -1;   /* later bag swipes in from the right, earlier from the left */
+        var text = $$('.pd__tag, .pd__head, .pd__text, .pd__price', pd);
+        var out = img.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateX(' + (-dir * 70) + '%) scale(.88)', opacity: 0 }],
+          { duration: calm ? 1 : 240, easing: 'cubic-bezier(.5, 0, .9, .5)', fill: 'forwards' });
+        text.forEach(function (el) { el.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateX(' + (-dir * 28) + 'px)' }], { duration: calm ? 1 : 200, easing: 'ease-in', fill: 'forwards' }); });
+        out.finished.then(function () {
+          if (origin) { origin.style.visibility = ''; origin = null; }
+          fill(c);
+          return img.decode ? img.decode().catch(function () {}) : null;
+        }).then(function () {
+          out.cancel();
+          img.animate([{ transform: 'translateX(' + (dir * 70) + '%) scale(.88)', opacity: 0 }, { transform: 'none', opacity: 1 }], T);
+          $$('.pd__tag, .pd__head, .pd__text, .pd__price', pd).forEach(function (el) {
+            el.getAnimations().forEach(function (a) { a.cancel(); });
+            el.animate([{ opacity: 0, transform: 'translateX(' + (dir * 28) + 'px)' }, { opacity: 1, transform: 'none' }], { duration: calm ? 1 : 380, easing: 'cubic-bezier(.22, 1, .36, 1)' });
+          });
+          swapping = false;
+        });
       };
       box.appendChild(b);
     });

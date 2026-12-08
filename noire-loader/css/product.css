@@ -1,5 +1,5 @@
 /* product view: the tapped image grows into it */
-.pd { position: fixed; inset: 0; z-index: 30; display: flex; flex-direction: column; font-family: 'Jost', system-ui, sans-serif; color: #5a0019; }
+.pd { position: fixed; inset: 0; overflow: hidden; z-index: 30; display: flex; flex-direction: column; font-family: 'Jost', system-ui, sans-serif; color: #5a0019; }
 .pd[hidden] { display: none; }
 .pd__bg { position: absolute; inset: 0; background: #fbf7f3; }
 .pd__stage { position: relative; flex: 1 1 auto; min-height: 220px; }

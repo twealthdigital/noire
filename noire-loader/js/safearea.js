@@ -1,13 +1,16 @@
-/* Adaptive top safe area.
-   - Device reports a safe area (notch / Dynamic Island / status bar):
-     the header sits right below it, so it moves UP to the real inset.
-   - Device reports none (desktop, simulators, most in-browser views):
-     the header keeps its original 52px offset, exactly as before.
-   Runs in <head> so the value is set before first paint. If this script
-   ever fails, the CSS fallback in home.css (max(env(), 52px)) still applies. */
+/* Adaptive top offset for the header.
+   1. Device reports a safe area (notch / Dynamic Island, content drawn under
+      the status bar): header sits right below that inset.
+   2. Touch phone reporting 0 (Android and most phone browsers): the phone has
+      its OWN status bar and the page already starts below it, so only a small
+      gap is needed. Header moves up.
+   3. Non-touch (desktop / plain preview): keep the original 52px offset.
+   Runs in <head> so the value is set before first paint. If this script fails,
+   the CSS fallback in home.css (max(env(), 52px)) still applies. */
 (function () {
   var root = document.documentElement;
-  var FALLBACK = 52;   /* original offset used when no safe area is reported */
+  var DESKTOP_OFFSET = 52;  /* original offset, kept for non-touch screens */
+  var PHONE_OFFSET = 8;     /* small gap on phones that own their status bar */
   var probe;
 
   function readInset() {
@@ -24,9 +27,19 @@
     } catch (e) { return 0; }
   }
 
+  function isTouchPhone() {
+    try {
+      var coarse = window.matchMedia('(pointer: coarse)').matches ||
+                   window.matchMedia('(hover: none)').matches;
+      return coarse && (navigator.maxTouchPoints || 0) > 0 &&
+             Math.min(screen.width, screen.height) <= 820;
+    } catch (e) { return false; }
+  }
+
   function apply() {
     var inset = readInset();
-    root.style.setProperty('--safe-top', (inset > 0 ? inset : FALLBACK) + 'px');
+    var top = inset > 0 ? inset : (isTouchPhone() ? PHONE_OFFSET : DESKTOP_OFFSET);
+    root.style.setProperty('--safe-top', top + 'px');
   }
 
   apply();

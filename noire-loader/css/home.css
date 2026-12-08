@@ -10,9 +10,9 @@
   --wine-dot:  #a3123f;
 
   /* Space reserved for the status bar / Dynamic Island.
-     js/safearea.js overrides this at runtime: if the device reports a safe
-     area the header sits right below it (moves up); if not, it stays at the
-     original 52px. This CSS value is only the fallback before/without JS. */
+     js/safearea.js overrides this at runtime: real inset if reported, a small
+     gap on touch phones that own their status bar, 52px elsewhere.
+     This CSS value is only the fallback before/without JS. */
   --safe-top: max(env(safe-area-inset-top, 0px), 52px);
 }
 

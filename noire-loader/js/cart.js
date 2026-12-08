@@ -126,6 +126,21 @@
   grip.addEventListener('pointerup', release);
   grip.addEventListener('pointercancel', release);
 
+  /* the side thumbnails only feel the cart land: a quick shiver that fades down the column */
+  function feel() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
+    var amp = [5, 3.5, 2];
+    Array.prototype.forEach.call(pd.querySelectorAll('.pd__thumbs button'), function (el, i) {
+      var a = amp[i] === undefined ? 1.5 : amp[i];
+      el.animate([
+        { transform: 'translateY(0) scaleY(1)' },
+        { transform: 'translateY(' + a + 'px) scaleY(.955)', offset: .28 },
+        { transform: 'translateY(' + (-a * .35) + 'px) scaleY(1.02)', offset: .6 },
+        { transform: 'translateY(0) scaleY(1)' }
+      ], { duration: 520, delay: i * 70, easing: 'cubic-bezier(.3, .7, .4, 1)' });
+    });
+  }
+
   /* add to cart: cart drops in, then a copy of the product travels into it */
   if (!drop) { return; }
   pd.querySelector('.pd__add').addEventListener('click', function () {
@@ -139,6 +154,7 @@
     };
     var waiting = !drop.classList.contains('has');
     drop.classList.add('has');                         /* drop in first */
+    if (waiting) { window.setTimeout(feel, 300); }     /* the bags at the side feel it land */
     if (waiting) { drop.querySelector('b').textContent = ''; }
 
     var s = img.getBoundingClientRect(), size = 170;
@@ -161,6 +177,7 @@
         if (same) { same.qty += 1; } else { items.push(item); }
         badges();
         drop.animate([{ scale: 1 }, { scale: 1.2 }, { scale: 1 }], { duration: 350, easing: 'ease' });
+        pd.dispatchEvent(new CustomEvent('noire:added'));
       });
     }, waiting ? 520 : 0);
   });

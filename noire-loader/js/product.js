@@ -20,11 +20,13 @@
     '<p class="pd__text">A refined everyday piece with a structured shape and polished details, made to carry from day to evening.</p>' +
     '<span>Size</span><div class="pd__sizes">' +
     ['Mini', 'Small', 'Medium', 'Large'].map(function (s) { return '<button class="pd__size mag rip" type="button">' + s + '</button>'; }).join('') +
-    '</div><button class="pd__add mag rip" type="button">Add to Cart</button></div>';
+    '</div><button class="pd__add mag rip" type="button"><span class="pd__lbl">Add to Cart</span><i class="pd__spin" aria-hidden="true"></i>' +
+    '<i class="pd__tick" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 12.5l4.2 4.2L18.5 8"/></svg></i></button></div>';
   document.body.appendChild(pd);
 
   var stage = $('.pd__stage', pd), img = $('img', stage), add = $('.pd__add', pd);
-  var current = null, busy = false, timer = null;
+  var current = null, busy = false, timer = null, fail = null, started = 0;
+  var MIN_BUSY = 1300;                    /* the loader is always seen, even on a fast add */
 
   function fill(card) {
     current = card;
@@ -34,8 +36,7 @@
     $('.pd__rate', pd).textContent = $('.pcard__rate', card).textContent;
     pd.setAttribute('aria-label', $('.pcard__name', card).textContent);
     $$('.pd__size', pd).forEach(function (b, i) { b.setAttribute('aria-pressed', String(i === 2)); });
-    window.clearTimeout(timer);
-    add.textContent = 'Add to Cart';
+    resetAdd();
     var box = $('.pd__thumbs', pd);
     box.textContent = '';
     cards.filter(function (c) { return c !== card; }).slice(0, 3).forEach(function (c) {
@@ -128,11 +129,34 @@
   $$('.pd__size', pd).forEach(function (b) {
     b.onclick = function () { $$('.pd__size', pd).forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); }); };
   });
-  add.addEventListener('click', function () {
-    add.firstChild.nodeValue = 'Added to Cart ✓';
+  /* add to cart button: full width -> circle with a white loader -> white disc with a wine tick -> back */
+  function resetAdd() {
     window.clearTimeout(timer);
-    timer = window.setTimeout(function () { add.textContent = 'Add to Cart'; }, 1600);
+    window.clearTimeout(fail);
+    add.removeAttribute('data-state');
+    add.removeAttribute('aria-busy');
+    add.removeAttribute('aria-label');
+  }
+  function finishAdd() {
+    if (add.getAttribute('data-state') !== 'busy') { return; }
+    window.clearTimeout(fail);
+    timer = window.setTimeout(function () {
+      add.setAttribute('data-state', 'done');
+      add.removeAttribute('aria-busy');
+      add.setAttribute('aria-label', 'Added to cart');
+      timer = window.setTimeout(resetAdd, 1800);
+    }, Math.max(0, MIN_BUSY - (Date.now() - started)));
+  }
+  add.addEventListener('click', function (e) {
+    if (add.hasAttribute('data-state')) { e.stopImmediatePropagation(); return; }   /* busy or done: ignore taps */
+    resetAdd();
+    started = Date.now();
+    add.setAttribute('data-state', 'busy');
+    add.setAttribute('aria-busy', 'true');
+    add.setAttribute('aria-label', 'Adding to cart');
+    fail = window.setTimeout(finishAdd, 4000);       /* safety net */
   });
+  pd.addEventListener('noire:added', finishAdd);
 
   /* magnet: buttons lean toward a nearby cursor, or toward the finger on press */
   $$('#chips .chip').forEach(function (b) { b.classList.add('mag', 'rip'); });

@@ -14,7 +14,7 @@
 
 .exp {
   position: relative;
-  margin: 0 12px calc(104px + env(safe-area-inset-bottom, 0px));   /* cream strip below for the floating nav */
+  margin: 0 12px 0;
   border-radius: 30px;
   overflow: hidden;
   /* wine melts into whatever cream is behind it; it sits behind the lady, so the bag stays clean */
@@ -131,3 +131,61 @@
   .exp__item.is-on .exp__w,
   .exp__pic { transition-duration: .01s; transition-delay: 0s; }
 }
+
+/* ==========================================================
+   Closing sign-off (end of the home page): light, no images to load
+   ========================================================== */
+
+.close {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 18px 24px calc(120px + env(safe-area-inset-bottom, 0px));   /* room for the floating nav */
+}
+.close__rule {
+  position: relative;
+  width: 74px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #b98f45 30%, #b98f45 70%, transparent);
+}
+.close__rule::after {                         /* tiny diamond in the middle of the rule */
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  background: #b98f45;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.close__mark {
+  display: block;
+  width: 38px;
+  height: auto;
+  margin: 26px 0 14px;
+  opacity: .92;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+.close__line {
+  margin: 0;
+  font: italic 600 27px/1.15 'Cormorant Garamond', Georgia, serif;
+  color: #5a0019;
+}
+.close__line em { font-weight: 600; color: #94691f; }
+.close__btn {
+  margin-top: 22px;
+  padding: 13px 26px;
+  border: 1px solid rgba(90, 0, 25, .55);
+  border-radius: 999px;
+  background: transparent;
+  font: 500 12px/1 'Jost', system-ui, sans-serif;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: #5a0019;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background .25s ease, color .25s ease;
+}
+.close__btn:active { background: #5a0019; color: #fbf7f3; }

@@ -96,3 +96,14 @@
 
   show(0);
 })();
+
+/* closing sign-off: the button simply opens the Shop tab */
+(function () {
+  'use strict';
+  var b = document.getElementById('closeShop');
+  if (!b) { return; }
+  b.addEventListener('click', function () {
+    var tab = document.querySelector('.navtab[data-tab="shop"]');
+    if (tab) { tab.click(); }
+  });
+})();

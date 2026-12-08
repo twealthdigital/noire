@@ -15,3 +15,4 @@
 .mview__row { display: flex; align-items: center; gap: 10px; margin-top: 12px; text-shadow: 0 1px 6px rgba(0, 0, 0, .5); }
 .mview__row b { flex: 1; font: italic 600 22px 'Cormorant Garamond', Georgia, serif; }
 .mview__row button { height: 36px; min-width: 36px; padding: 0 10px; border: 0; border-radius: 999px; background: rgba(0, 0, 0, .4); color: #fff; font: 500 13px 'Jost', sans-serif; cursor: pointer; }
+.mview { overflow: hidden; }

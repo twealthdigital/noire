@@ -28,7 +28,32 @@
     frame = window.requestAnimationFrame(tick);
   }
 
-  function show(i) {
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var closing = false, grow = null;
+
+  /* the story grows out of its card, and shrinks back into it */
+  function morph(card, back) {
+    var r = card.getBoundingClientRect(), row = cards.indexOf(card);
+    var small = { top: r.top + 'px', left: r.left + 'px', width: r.width + 'px', height: r.height + 'px',
+      borderRadius: row === 0 ? '24px 0 0 24px' : '0 24px 24px 0' };
+    var full = { top: '0px', left: '0px', width: window.innerWidth + 'px', height: window.innerHeight + 'px', borderRadius: '0px' };
+    var opt = { duration: calm ? 1 : 600, easing: 'cubic-bezier(.4, 0, .15, 1)', fill: 'both' };
+    var ui = view.querySelector('.mview__top');
+    ui.animate(back ? [{ opacity: 1 }, { opacity: 0 }] : [{ opacity: 0 }, { opacity: 0, offset: .6 }, { opacity: 1 }], opt);
+    return view.animate(back ? [full, small] : [small, full], opt);
+  }
+
+  /* hold the card clip's current frame so there is no blank flash */
+  function still() {
+    try {
+      var c = document.createElement('canvas');
+      c.width = clip.videoWidth; c.height = clip.videoHeight;
+      c.getContext('2d').drawImage(clip, 0, 0);
+      return c.width ? c.toDataURL('image/jpeg', .85) : clip.poster;
+    } catch (e) { return clip.poster; }
+  }
+
+  function show(i, from) {
     window.cancelAnimationFrame(frame);
     at = i;
     var card = cards[i], isVideo = !!card.querySelector('video');
@@ -37,7 +62,8 @@
     img.hidden = isVideo;
     video.pause();
     if (isVideo) {
-      video.src = 'assets/moment.mp4';
+      video.poster = still();
+      video.src = 'assets/moment.mp4' + (from ? '#t=' + from.toFixed(2) : '');   /* carry on from the card */
       video.muted = false;
       var p = video.play();
       if (p) { p.catch(function () { video.muted = true; label(); video.play().catch(function () {}); }); }
@@ -45,31 +71,53 @@
     } else {
       img.src = card.querySelector('img').src;
     }
+    if (!from && !grow && !calm) {                       /* soft change between stories */
+      (isVideo ? video : img).animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, easing: 'ease' });
+    }
     start = performance.now();
     frame = window.requestAnimationFrame(tick);
   }
 
   function close() {
-    if (view.hidden) { return; }
+    if (view.hidden || closing) { return; }
+    closing = true;
     window.cancelAnimationFrame(frame);
-    video.pause();
-    view.hidden = true;
-    clip.play().catch(function () {});
+    var card = cards[at];
+    cards.forEach(function (c) { c.style.visibility = c === card ? 'hidden' : ''; });
+    if (card.querySelector('video') && video.currentTime) { clip.currentTime = video.currentTime; }
+    var anim = morph(card, true);
+    anim.finished.then(function () {
+      card.style.visibility = '';
+      video.pause();
+      view.hidden = true;
+      view.getAnimations({ subtree: true }).forEach(function (x) { x.cancel(); });
+      closing = false;
+      clip.play().catch(function () {});
+    });
   }
   function leave() { window.history.back(); }
   function next() { if (at < cards.length - 1) { show(at + 1); } else { leave(); } }
 
   cards.forEach(function (card, i) {
     card.addEventListener('click', function () {
-      clip.pause();
+      if (!view.hidden) { return; }
+      var from = i === 0 ? Math.max(.01, clip.currentTime) : .01;
       view.hidden = false;
       window.history.pushState({ moment: 1 }, '');
-      show(i);
+      grow = morph(card, false);
+      show(i, from);
+      clip.pause();
+      card.style.visibility = 'hidden';
+      grow.finished.then(function () {
+        card.style.visibility = '';
+        if (grow) { grow.cancel(); grow = null; }
+      }).catch(function () {});
     });
   });
 
   /* tap left to go back, right to go forward */
   view.addEventListener('click', function (e) {
+    if (closing || grow) { return; }
     var b = e.target.closest('button');
     if (b && b.dataset.a === 'close') { leave(); }
     else if (b) { video.muted = !video.muted; label(); }

@@ -38,13 +38,12 @@
     var track  = document.getElementById('heroTrack');
     if (!track) { return; }
     var slides = Array.prototype.slice.call(track.querySelectorAll('.slide'));
-    /* decoration shown only while a banner is collapsed */
+    /* tap hint shown only while a banner is collapsed */
     slides.forEach(function (slide) {
-      var orbs = document.createElement('span');
-      orbs.className = 'orbs';
-      orbs.setAttribute('aria-hidden', 'true');
-      orbs.innerHTML = '<span class="orb orb--a"><i></i></span><span class="orb orb--b"><i></i></span><span class="orb orb--c"><i></i></span>';
-      slide.appendChild(orbs);
+      var ripple = document.createElement('span');
+      ripple.className = 'ripple';
+      ripple.setAttribute('aria-hidden', 'true');
+      slide.appendChild(ripple);
     });
     var dots   = Array.prototype.slice.call(document.querySelectorAll('#heroDots .dot'));
     var cur = 0, swiped = false;

@@ -237,6 +237,46 @@
       show(0);
     }
 
+    /* filter change: leaving cards fade, staying cards glide, new ones rise in */
+    var turn = 0;
+    var ease = 'cubic-bezier(.4, 0, .2, 1)';
+    function matches(card, f) {
+      return f === 'all' || card.getAttribute('data-tags').split(' ').indexOf(f) >= 0;
+    }
+    function rearrange(f) {
+      var mine = ++turn;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !strip.animate) { build(f); return; }
+
+      var onScreen = strip.children[page] ? Array.prototype.slice.call(strip.children[page].children) : [];
+      var staying = all.filter(function (c) { return matches(c, f); }).slice(0, 4);
+      var fades = onScreen.filter(function (c) { return staying.indexOf(c) < 0; }).map(function (c) {
+        return c.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.92)' }],
+          { duration: 280, easing: 'ease', fill: 'forwards' });
+      });
+
+      window.setTimeout(function () {
+        if (mine !== turn) { return; }                    /* a newer tap took over */
+        var before = onScreen.map(function (c) { return c.getBoundingClientRect(); });
+        all.forEach(function (c) { c.getAnimations().forEach(function (a) { a.cancel(); }); });
+        strip.style.transition = 'none';
+        build(f);
+        var now = Array.prototype.slice.call(strip.children[0].children);
+        var after = now.map(function (c) { return c.getBoundingClientRect(); });
+        now.forEach(function (c, i) {
+          var j = onScreen.indexOf(c);
+          if (j >= 0 && staying.indexOf(c) >= 0) {
+            c.animate([{ transform: 'translate(' + (before[j].left - after[i].left) + 'px,' + (before[j].top - after[i].top) + 'px)' }, { transform: 'none' }],
+              { duration: 700, easing: ease });
+          } else {
+            c.animate([{ opacity: 0, transform: 'translateY(18px) scale(.94)' }, { opacity: 1, transform: 'none' }],
+              { duration: 550, delay: 150 + i * 70, easing: ease, fill: 'backwards' });
+          }
+        });
+        void strip.offsetWidth;
+        strip.style.transition = '';
+      }, fades.length ? 280 : 0);
+    }
+
     grid.textContent = '';
     grid.appendChild(strip);
     build('all');
@@ -253,7 +293,7 @@
     Array.prototype.forEach.call(chips, function (chip) {
       chip.addEventListener('click', function () {
         Array.prototype.forEach.call(chips, function (c) { c.setAttribute('aria-pressed', String(c === chip)); });
-        build(chip.getAttribute('data-f'));
+        rearrange(chip.getAttribute('data-f'));
       });
     });
 

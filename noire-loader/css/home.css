@@ -796,3 +796,5 @@
 /* ripple from the finger on tap */
 .tap-burst { position: absolute; z-index: 4; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; background: rgba(255, 244, 232, .45); pointer-events: none; animation: tap-burst .7s ease-out forwards; }
 @keyframes tap-burst { from { transform: scale(0); opacity: 1; } to { transform: scale(18); opacity: 0; } }
+
+.pager[hidden] { display: flex; visibility: hidden; }   /* keep its space, so nothing below jumps */

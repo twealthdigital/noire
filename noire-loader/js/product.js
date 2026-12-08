@@ -21,7 +21,7 @@
     '<span>Size</span><div class="pd__sizes">' +
     ['Mini', 'Small', 'Medium', 'Large'].map(function (s) { return '<button class="pd__size mag rip" type="button">' + s + '</button>'; }).join('') +
     '</div><button class="pd__add mag rip" type="button"><span class="pd__lbl">Add to Cart</span><i class="pd__spin" aria-hidden="true"></i>' +
-    '<i class="pd__tick" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 12.5l4.2 4.2L18.5 8"/></svg></i></button></div>';
+    '<i class="pd__tick" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 12.5l4.2 4.2L18.5 8"/></svg></i></button></div>';
   document.body.appendChild(pd);
 
   var stage = $('.pd__stage', pd), img = $('img', stage), add = $('.pd__add', pd);

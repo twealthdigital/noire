@@ -71,7 +71,7 @@
   z-index: 3;                                /* the words sit in front of the bag's lowest edge */
   left: 10px;
   right: 10px;
-  bottom: 26px;
+  bottom: 78px;
   display: grid;                             /* every headline sits in the same cell, so height = tallest one */
   align-items: end;
   pointer-events: none;
@@ -139,7 +139,8 @@
 .close {
   display: flex;
   justify-content: center;
-  padding: 64px 0 calc(96px + env(safe-area-inset-bottom, 0px));   /* room for the floating nav */
+  margin-top: -44px;
+  padding: 0 0 calc(96px + env(safe-area-inset-bottom, 0px));   /* room for the floating nav */
 }
 .close__mark {
   display: block;

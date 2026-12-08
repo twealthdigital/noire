@@ -136,6 +136,7 @@
 
   /* the card clip only plays while it is on screen */
   new IntersectionObserver(function (list) {
+    if (list[0].isIntersecting && !clip.src) { clip.src = clip.dataset.src; }   /* first download */
     if (list[0].isIntersecting && view.hidden) { clip.play().catch(function () {}); } else { clip.pause(); }
-  }, { threshold: .25 }).observe(clip);
+  }, { threshold: .25, rootMargin: '0px' }).observe(clip);
 })();

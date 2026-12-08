@@ -1,10 +1,11 @@
-/* "The Experience": headline + small text keep changing beside the lady with the bag */
+/* "The Experience": the big headline keeps changing and the bag above it swaps with it */
 (function () {
   'use strict';
   var root = document.getElementById('experience');
   if (!root) { return; }
 
   var items = Array.prototype.slice.call(root.querySelectorAll('.exp__item'));
+  var pics  = Array.prototype.slice.call(root.querySelectorAll('.exp__pic'));
   var dots  = Array.prototype.slice.call(root.querySelectorAll('.exp__dot'));
   var calm  = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var MS    = 5600;
@@ -49,6 +50,7 @@
         it.classList.remove('is-on'); it.setAttribute('aria-hidden', 'true');
       }
     });
+    pics.forEach(function (p, k) { p.classList.toggle('is-on', k === cur); });   /* bag swaps with the words */
     dots.forEach(function (d, k) {
       d.classList.remove('is-on', 'is-done');
       d.setAttribute('aria-current', k === cur ? 'true' : 'false');

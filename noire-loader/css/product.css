@@ -36,7 +36,7 @@
 .pd__add[data-state] .pd__lbl { opacity: 0; transform: scale(.9); }
 .pd__spin { position: absolute; left: 50%; top: 50%; width: 24px; height: 24px; margin: -12px 0 0 -12px; box-sizing: border-box; border: 2.5px solid rgba(255, 255, 255, .3); border-top-color: #fff; border-radius: 50%; opacity: 0; transition: opacity .2s ease; animation: pdspin .8s linear infinite; animation-play-state: paused; pointer-events: none; }
 .pd__add[data-state="busy"] .pd__spin { opacity: 1; transition-delay: .4s; animation-play-state: running; }
-.pd__tick { position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; display: grid; place-items: center; border-radius: 50%; background: #fff; color: #7a0a2e; opacity: 0; transform: scale(0); transition: transform .45s cubic-bezier(.34, 1.56, .64, 1), opacity .15s ease; pointer-events: none; }
+.pd__tick { position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; display: grid; place-items: center; background: none; color: #fff; opacity: 0; transform: scale(0); transition: transform .45s cubic-bezier(.34, 1.56, .64, 1), opacity .15s ease; pointer-events: none; }
 .pd__tick path { stroke-dasharray: 22; stroke-dashoffset: 22; transition: stroke-dashoffset .35s ease .18s; }
 .pd__add[data-state="done"] .pd__tick { opacity: 1; transform: scale(1); }
 .pd__add[data-state="done"] .pd__tick path { stroke-dashoffset: 0; }

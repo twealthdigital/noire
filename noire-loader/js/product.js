@@ -15,7 +15,6 @@
   pd.setAttribute('aria-modal', 'true');
   pd.innerHTML = '<div class="pd__bg"></div><div class="pd__stage"><div class="pd__wash"></div><img alt=""></div>' +
     '<button class="pd__round pd__back mag" type="button" aria-label="Back">‹</button>' +
-    '<button class="pd__round pd__fav mag" type="button" aria-label="Save">♥</button>' +
     '<div class="pd__thumbs"></div><div class="pd__sheet"><h2 class="pd__name"></h2>' +
     '<div class="pd__meta"><span class="pd__price"></span><span class="pd__rate"></span></div>' +
     '<p class="pd__text">A refined everyday piece with a structured shape and polished details, made to carry from day to evening.</p>' +
@@ -24,7 +23,7 @@
     '</div><button class="pd__add mag rip" type="button">Add to Cart</button></div>';
   document.body.appendChild(pd);
 
-  var stage = $('.pd__stage', pd), img = $('img', stage), add = $('.pd__add', pd), fav = $('.pd__fav', pd);
+  var stage = $('.pd__stage', pd), img = $('img', stage), add = $('.pd__add', pd);
   var current = null, busy = false, timer = null;
 
   function fill(card) {
@@ -34,7 +33,6 @@
     $('.pd__price', pd).textContent = $('.pcard__price', card).textContent;
     $('.pd__rate', pd).textContent = $('.pcard__rate', card).textContent;
     pd.setAttribute('aria-label', $('.pcard__name', card).textContent);
-    fav.setAttribute('aria-pressed', $('.pcard__fav', card).getAttribute('aria-pressed'));
     $$('.pd__size', pd).forEach(function (b, i) { b.setAttribute('aria-pressed', String(i === 2)); });
     window.clearTimeout(timer);
     add.textContent = 'Add to Cart';
@@ -127,10 +125,6 @@
   $('.pd__back', pd).onclick = function () { window.history.back(); };
   window.addEventListener('popstate', close);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pd.hidden) { window.history.back(); } });
-  fav.onclick = function () {
-    $('.pcard__fav', current).click();
-    fav.setAttribute('aria-pressed', $('.pcard__fav', current).getAttribute('aria-pressed'));
-  };
   $$('.pd__size', pd).forEach(function (b) {
     b.onclick = function () { $$('.pd__size', pd).forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); }); };
   });

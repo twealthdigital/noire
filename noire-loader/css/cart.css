@@ -9,7 +9,7 @@
 .topbar img { height: 40px; margin-right: auto; }
 .topbar .cartbtn, .topbar .bell { width: 40px; height: 40px; }
 
-.pd .pd__cart { position: absolute; right: 68px; width: 42px; height: 42px; transform: translateY(-180px); visibility: hidden; transition: transform .55s cubic-bezier(.34, 1.25, .64, 1), visibility 0s .55s; }
+.pd .pd__cart { position: absolute; right: 14px; width: 42px; height: 42px; transform: translateY(-180px); visibility: hidden; transition: transform .55s cubic-bezier(.34, 1.25, .64, 1), visibility 0s .55s; }
 .pd .pd__cart.has { transform: none; visibility: visible; transition: transform .55s cubic-bezier(.34, 1.25, .64, 1); }
 .fly { position: fixed; z-index: 60; object-fit: contain; pointer-events: none; filter: drop-shadow(0 10px 12px rgba(60, 0, 20, .3)); }
 

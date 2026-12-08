@@ -15,13 +15,17 @@
   pd.setAttribute('aria-modal', 'true');
   pd.innerHTML = '<div class="pd__bg"></div><div class="pd__stage"><div class="pd__wash"></div><img alt=""></div>' +
     '<button class="pd__round pd__back mag" type="button" aria-label="Back">‹</button>' +
-    '<div class="pd__thumbs"></div><div class="pd__sheet"><h2 class="pd__name"></h2>' +
-    '<div class="pd__meta"><span class="pd__price"></span><span class="pd__rate"></span></div>' +
+    '<div class="pd__sheet"><span class="pd__tag"></span>' +
+    '<div class="pd__head"><span class="pd__mini"><img alt=""></span><div class="pd__id"><h2 class="pd__name"></h2><span class="pd__rate"></span></div></div>' +
     '<p class="pd__text">A refined everyday piece with a structured shape and polished details, made to carry from day to evening.</p>' +
-    '<span>Size</span><div class="pd__sizes">' +
+    '<div class="pd__sizewrap"><span class="pd__cap">Size</span><div class="pd__sizes">' +
     ['Mini', 'Small', 'Medium', 'Large'].map(function (s) { return '<button class="pd__size mag rip" type="button">' + s + '</button>'; }).join('') +
-    '</div><button class="pd__add mag rip" type="button"><span class="pd__lbl">Add to Cart</span><i class="pd__spin" aria-hidden="true"></i>' +
-    '<i class="pd__tick" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 12.5l4.2 4.2L18.5 8"/></svg></i></button></div>';
+    '</div></div>' +
+    '<div class="pd__split"><div><span class="pd__cap">More bags</span><div class="pd__thumbs"></div></div>' +
+    '<div><span class="pd__cap">Price</span><strong class="pd__price"></strong></div></div>' +
+    '<button class="pd__add mag rip" type="button"><span class="pd__lbl">Add to Cart</span><i class="pd__spin" aria-hidden="true"></i>' +
+    '<i class="pd__tick" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 12.5l4.2 4.2L18.5 8"/></svg></i></button>' +
+    '<p class="pd__note">Delivery and taxes are worked out at checkout.</p></div>';
   document.body.appendChild(pd);
 
   var stage = $('.pd__stage', pd), img = $('img', stage), add = $('.pd__add', pd);
@@ -32,6 +36,9 @@
   function fill(card) {
     current = card;
     img.src = $('.pcard__media img', card).src;
+    $('.pd__mini img', pd).src = img.src;
+    var tags = { top: 'Top Selling', 'new': 'New Arrival', trend: 'Trending' };
+    $('.pd__tag', pd).textContent = tags[(card.getAttribute('data-tags') || '').split(' ')[0]] || 'Featured';
     $('.pd__name', pd).textContent = $('.pcard__name', card).textContent;
     $('.pd__price', pd).textContent = $('.pcard__price', card).textContent;
     $('.pd__rate', pd).textContent = $('.pcard__rate', card).textContent;
@@ -56,6 +63,12 @@
       };
       box.appendChild(b);
     });
+    if (cards.length > 4) {
+      var more = document.createElement('b');
+      more.className = 'pd__more';
+      more.textContent = '+' + (cards.length - 4);
+      box.appendChild(more);
+    }
   }
 
   /* the box where a contained image is really drawn */
@@ -82,7 +95,7 @@
     var f = frames(card), opt = { duration: T.duration, easing: T.easing, direction: back ? 'reverse' : 'normal', fill: 'both' };
     var list = [img.animate(f, opt),
       $('.pd__bg', pd).animate([{ opacity: 0 }, { opacity: 1 }], opt),
-      $('.pd__sheet', pd).animate([{ transform: 'translateY(105%)' }, { transform: 'none' }], opt)];
+      $('.pd__sheet', pd).animate([{ transform: 'translateY(120%)' }, { transform: 'none' }], opt)];
     $$('.pd__round, .pd__thumbs', pd).forEach(function (el) { list.push(el.animate([{ opacity: 0 }, { opacity: 1 }], opt)); });
     return list[0].finished.then(function () { return list; });
   }

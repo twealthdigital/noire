@@ -13,34 +13,51 @@
 .pd .pd__cart.has { transform: none; visibility: visible; transition: transform .55s cubic-bezier(.34, 1.25, .64, 1); }
 .fly { position: fixed; z-index: 60; object-fit: contain; pointer-events: none; filter: drop-shadow(0 10px 12px rgba(60, 0, 20, .3)); }
 
-.bagsheet { position: fixed; inset: 0; z-index: 50; display: flex; align-items: flex-end; background: rgba(40, 0, 12, .45); font-family: 'Jost', sans-serif; color: #5a0019; opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility 0s .35s; }
+/* cart sheet: a floating card, like the checkout reference */
+.bagsheet { position: fixed; inset: 0; z-index: 50; display: flex; align-items: flex-end; background: rgba(40, 0, 12, .5); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); font-family: 'Jost', sans-serif; color: #3a0a18; opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility 0s .35s; }
 .bagsheet.is-on { opacity: 1; visibility: visible; transition: opacity .35s ease; }
-.bagsheet__panel { width: 100%; max-height: 70%; overflow-y: auto; box-sizing: border-box; padding: 20px 20px calc(24px + env(safe-area-inset-bottom, 0px)); border-radius: 28px 28px 0 0; background: #fff; transform: translateY(100%); transition: transform .45s cubic-bezier(.4, 0, .2, 1); }
-.bagsheet.is-on .bagsheet__panel { transform: none; }
-.bagsheet h3 { display: flex; justify-content: space-between; margin: 0 0 12px; font: 700 24px 'Cormorant Garamond', serif; }
-.bagsheet button { border: 0; border-radius: 999px; padding: 8px 12px; background: #f4e9e4; color: #5a0019; font: 500 12px 'Jost', sans-serif; cursor: pointer; }
-.bagrow { display: flex; align-items: center; gap: 12px; padding: 8px 0; overflow: hidden; }
-.bagrow img { width: 56px; height: 56px; object-fit: contain; }
-.bagrow span { flex: 1; font-size: 14px; }
-.bagrow small { display: block; opacity: .65; }
 
-/* tall draggable cart sheet */
-.bagsheet__panel { display: flex; flex-direction: column; height: 78%; max-height: none; overflow: hidden; padding: 0; background: #fbf7f3; box-shadow: 0 -18px 44px rgba(60, 0, 20, .25); transition: transform .45s cubic-bezier(.4, 0, .2, 1), height .45s cubic-bezier(.4, 0, .2, 1); }
-.bagsheet__panel.is-tall { height: calc(100% - var(--safe-top, 52px)); }
+.bagsheet__panel { display: flex; flex-direction: column; width: calc(100% - 24px); max-width: 540px; height: var(--ch, auto); max-height: calc(100% - var(--safe-top, 52px)); margin: 0 auto calc(12px + env(safe-area-inset-bottom, 0px)); box-sizing: border-box; overflow: hidden; border-radius: 38px; background: linear-gradient(180deg, #f3eeea 0%, #fff 42%); box-shadow: 0 24px 60px rgba(30, 0, 10, .35), 0 2px 10px rgba(30, 0, 10, .1); transform: translateY(120%); transition: transform .5s cubic-bezier(.22, 1, .36, 1), height .45s cubic-bezier(.4, 0, .2, 1); }
+.bagsheet.is-on .bagsheet__panel { transform: none; }
+.bagsheet__panel.is-tall { height: calc(100% - var(--safe-top, 52px) - 12px); }
 .bagsheet__panel.is-drag { transition: none; }
-.bagsheet__grip { flex: none; padding: 0 20px 6px; touch-action: none; cursor: grab; user-select: none; }
-.bagsheet__grip::before { content: ""; display: block; width: 46px; height: 5px; margin: 0 auto; border-radius: 5px; background: rgba(90, 0, 25, .25); position: relative; top: 11px; }
-.bagsheet__grip h3 { margin: 28px 0 4px; align-items: baseline; font-size: 28px; }
-.bagsheet__grip h3 small { font: 500 13px 'Jost', sans-serif; opacity: .6; }
-.bagsheet__list { flex: 1; overflow-y: auto; padding: 4px 20px 12px; overscroll-behavior: contain; }
-.bagsheet__list .bagrow { margin-top: 10px; padding: 10px 12px; border-radius: 20px; background: #fff; box-shadow: 0 8px 20px rgba(90, 0, 25, .08); }
-.bagsheet__list .bagrow img { width: 70px; height: 70px; padding: 5px; box-sizing: border-box; border-radius: 14px; background: linear-gradient(180deg, #fbf2ec, #e6c3cb); }
+
+.bagsheet__grip { flex: none; padding: 0 24px 2px; touch-action: none; cursor: grab; user-select: none; }
+.bagsheet__grip::before { content: ""; display: block; width: 42px; height: 5px; margin: 0 auto; border-radius: 5px; background: rgba(58, 10, 24, .2); position: relative; top: 10px; }
+.bagsheet__grip h3 { display: flex; justify-content: space-between; align-items: baseline; margin: 26px 0 6px; font: 700 28px 'Cormorant Garamond', serif; }
+.bagsheet__grip h3 small { font: 500 13px 'Jost', sans-serif; opacity: .55; }
+
+.bagsheet__list { flex: 1; overflow-y: auto; padding: 2px 14px 8px; overscroll-behavior: contain; }
 .bagsheet__empty { padding: 60px 0; text-align: center; opacity: .6; }
-.bagsheet__foot { flex: none; padding: 14px 20px calc(20px + env(safe-area-inset-bottom, 0px)); background: #fff; box-shadow: 0 -8px 22px rgba(90, 0, 25, .08); }
-.bagsheet__foot p { display: flex; justify-content: space-between; margin: 0 0 12px; font-size: 16px; }
-.bagsheet__foot strong { font-size: 20px; }
-.bagsheet .bagsheet__foot button { width: 100%; height: 54px; background: #7a0a2e; color: #fff; font-size: 16px; }
+
+/* one item = a warm rounded block with an oval picture */
+.bagrow { display: flex; gap: 14px; margin-top: 10px; padding: 12px; overflow: hidden; border-radius: 30px; background: linear-gradient(145deg, #ece3dc, #ddd1c9); }
+.bagrow__pic { flex: none; display: grid; width: 84px; height: 116px; overflow: hidden; border-radius: 42px; background: linear-gradient(180deg, #fbf2ec, #e6c3cb); box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .6); }
+.bagrow__pic img { width: 100%; height: 100%; padding: 12px 7px; box-sizing: border-box; object-fit: contain; }
+.bagrow__info { display: flex; flex: 1; flex-direction: column; min-width: 0; padding: 2px 2px 0 0; }
+.bagrow__tag { align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: #b3a39f; color: #fff; font: 500 10.5px/1 'Jost', sans-serif; letter-spacing: .02em; }
+.bagrow__name { margin: 9px 0 0; font: 600 19px/1.15 'Jost', sans-serif; color: #2a0710; }
+.bagrow__foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; }
+.bagrow__chip { display: flex; flex-direction: column; gap: 3px; padding: 7px 14px 7px 12px; border-radius: 18px; background: rgba(255, 255, 255, .55); }
+.bagrow__chip b { font: 500 12px/1 'Jost', sans-serif; }
+.bagrow__chip small { font-size: 11px; line-height: 1; opacity: .6; }
+.bagrow__rm { padding: 9px 13px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, .55); color: #3a0a18; font: 500 12px/1 'Jost', sans-serif; cursor: pointer; }
+
+/* summary: items on the left, subtotal on the right, one big pay button */
+.bagsheet__foot { flex: none; padding: 12px 24px 22px; }
 .bagsheet__foot[hidden] { display: none; }
+.bagsheet__sum { display: flex; align-items: stretch; padding: 4px 0 18px; }
+.bagsheet__sum > div { flex: 1; display: flex; flex-direction: column; gap: 9px; }
+.bagsheet__sum > div + div { padding-left: 22px; border-left: 1px solid rgba(58, 10, 24, .12); }
+.bagsheet__lbl { font-size: 12.5px; opacity: .55; }
+.bagsheet__stack { display: flex; align-items: center; height: 38px; }
+.bagsheet__stack img { width: 38px; height: 38px; margin-right: -11px; box-sizing: border-box; padding: 4px; border: 2px solid #fff; border-radius: 50%; background: linear-gradient(180deg, #fbf2ec, #e6c3cb); object-fit: contain; }
+.bagsheet__stack b { display: grid; place-items: center; width: 34px; height: 34px; margin-left: 4px; border-radius: 50%; background: #2a0710; color: #fff; font: 500 12px 'Jost', sans-serif; }
+.bagsheet__total { font: 600 24px/1 'Jost', sans-serif; }
+.bagsheet__n { font-size: 12.5px; line-height: 1; opacity: .55; }
+.bagsheet .bagsheet__pay { width: 100%; height: 58px; border: 0; border-radius: 999px; background: #7a0a2e; color: #fff; font: 500 17px 'Jost', sans-serif; letter-spacing: .01em; box-shadow: 0 16px 28px rgba(122, 10, 46, .38); cursor: pointer; }
+.bagsheet .bagsheet__pay:active { transform: scale(.98); }
+.bagsheet__note { margin: 14px 8px 0; text-align: center; font-size: 11.5px; line-height: 1.4; opacity: .5; }
 
 /* solid icons, no round backgrounds */
 .home__header .bell, .home__header .cartbtn, .topbar .bell, .topbar .cartbtn, .pd .pd__cart { background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; color: #5a0019; }

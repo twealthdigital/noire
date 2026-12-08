@@ -44,7 +44,7 @@
 
   var sheet = document.createElement('div');
   sheet.className = 'bagsheet';
-  sheet.innerHTML = '<div class="bagsheet__panel" role="dialog" aria-label="Your cart"><div class="bagsheet__grip"><h3>Your Cart <small></small></h3></div><div class="bagsheet__list"></div><div class="bagsheet__foot"><p>Subtotal <strong></strong></p><button type="button">Checkout</button></div></div>';
+  sheet.innerHTML = '<div class="bagsheet__panel" role="dialog" aria-label="Your cart"><div class="bagsheet__grip"><h3>Your Cart <small></small></h3></div><div class="bagsheet__list"></div><div class="bagsheet__foot"><div class="bagsheet__sum"><div><span class="bagsheet__lbl">Items</span><div class="bagsheet__stack"></div></div><div><span class="bagsheet__lbl">Subtotal</span><strong class="bagsheet__total"></strong><small class="bagsheet__n"></small></div></div><button type="button" class="bagsheet__pay">Pay</button><p class="bagsheet__note">Delivery and taxes are worked out at checkout.</p></div></div>';
   document.body.appendChild(sheet);
   var list = sheet.querySelector('.bagsheet__list');
   var panel = sheet.querySelector('.bagsheet__panel');
@@ -62,20 +62,38 @@
     list.innerHTML = items.length ? '' : '<p class="bagsheet__empty">Your cart is empty.</p>';
     var n = count();
     var total = items.reduce(function (t, it) { return t + it.qty * Number(it.price.replace(/[^0-9.]/g, '')); }, 0);
+    var money = '$' + total.toLocaleString('en-US');
     sheet.querySelector('h3 small').textContent = n + (n === 1 ? ' item' : ' items');
-    sheet.querySelector('strong').textContent = '$' + total.toLocaleString('en-US');
+    sheet.querySelector('.bagsheet__total').textContent = money;
+    sheet.querySelector('.bagsheet__n').textContent = n + (n === 1 ? ' item' : ' items');
+    sheet.querySelector('.bagsheet__pay').textContent = 'Pay ' + money;
     sheet.querySelector('.bagsheet__foot').hidden = !items.length;
+
+    var stack = sheet.querySelector('.bagsheet__stack');
+    stack.innerHTML = '';
+    items.slice(0, 3).forEach(function (it) {
+      var im = document.createElement('img');
+      im.src = it.img;
+      im.alt = '';
+      stack.appendChild(im);
+    });
+    if (items.length > 3) {
+      var more = document.createElement('b');
+      more.textContent = '+' + (items.length - 3);
+      stack.appendChild(more);
+    }
+
     items.forEach(function (it) {
       var row = document.createElement('div');
       row.className = 'bagrow';
-      row.innerHTML = '<img alt=""><span></span><button type="button">Remove</button>';
+      row.innerHTML = '<div class="bagrow__pic"><img alt=""></div><div class="bagrow__info"><em class="bagrow__tag">In cart</em><h4 class="bagrow__name"></h4><div class="bagrow__foot"><span class="bagrow__chip"><b></b><small></small></span><button type="button" class="bagrow__rm">Remove</button></div></div>';
       row.querySelector('img').src = it.img;
-      row.querySelector('span').innerHTML = '<span></span><small></small>';
-      row.querySelector('span span').textContent = it.name;
-      row.querySelector('small').textContent = it.size + ' · ' + it.price + ' × ' + it.qty;
-      row.querySelector('button').onclick = function () {
+      row.querySelector('.bagrow__name').textContent = it.name;
+      row.querySelector('.bagrow__chip b').textContent = 'Size ' + it.size;
+      row.querySelector('.bagrow__chip small').textContent = it.price + ' × ' + it.qty;
+      row.querySelector('.bagrow__rm').onclick = function () {
         this.disabled = true;
-        row.animate([{ opacity: 1, height: row.offsetHeight + 'px' }, { opacity: 0, height: '0px', paddingTop: 0, paddingBottom: 0 }], { duration: 350, easing: 'ease', fill: 'forwards' })
+        row.animate([{ opacity: 1, height: row.offsetHeight + 'px' }, { opacity: 0, height: '0px', paddingTop: 0, paddingBottom: 0, marginTop: 0 }], { duration: 350, easing: 'ease', fill: 'forwards' })
           .finished.then(function () {
             items.splice(items.indexOf(it), 1);
             badges();
@@ -84,10 +102,18 @@
       };
       list.appendChild(row);
     });
+    if (!panel.classList.contains('is-tall')) { fit(); }
+  }
+
+  /* the card hugs its content: measure it, cap it, let the list scroll past that */
+  function fit() {
+    panel.style.setProperty('--ch', 'auto');
+    var h = panel.offsetHeight;
+    panel.style.setProperty('--ch', Math.min(h, window.innerHeight * .8) + 'px');
   }
   function openSheet() {
-    render();
     panel.classList.remove('is-tall');
+    render();
     sheet.classList.add('is-on');
   }
   function closeSheet() { sheet.classList.remove('is-on'); }

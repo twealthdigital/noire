@@ -26,6 +26,7 @@
 
   var stage = $('.pd__stage', pd), img = $('img', stage), add = $('.pd__add', pd);
   var current = null, busy = false, timer = null, fail = null, started = 0;
+  var origin = null;                      /* an image elsewhere (the categories page) the bag grows out of */
   var MIN_BUSY = 1300;                    /* the loader is always seen, even on a fast add */
 
   function fill(card) {
@@ -49,6 +50,7 @@
       b.innerHTML = '<img alt="" src="' + $('.pcard__media img', c).src + '">';
       b.onclick = function () {
         if (c === card) { return; }
+        if (origin) { origin.style.visibility = ''; origin = null; }
         fill(c);
         img.animate([{ opacity: 0, transform: 'scale(.92)' }, { opacity: 1, transform: 'none' }], T);
       };
@@ -68,7 +70,7 @@
 
   /* only the bag travels, with no background behind it */
   function frames(card) {
-    var a = drawn($('.pcard__media img', card)), b = drawn(img), k = a.w / b.w || 1;
+    var a = drawn(origin || $('.pcard__media img', card)), b = drawn(img), k = a.w / b.w || 1;
     var x = a.x - b.left - k * (b.x - b.left), y = a.y - b.top - k * (b.y - b.top);
     return [
       { transformOrigin: '0 0', transform: 'translate(' + x + 'px,' + y + 'px) scale(' + k + ')' },
@@ -85,13 +87,14 @@
     return list[0].finished.then(function () { return list; });
   }
 
-  function open(card) {
+  function open(card, from) {
     if (busy || !pd.hidden) { return; }
     busy = true;
+    origin = from || null;
     fill(card);
     pd.classList.remove('is-there');
     pd.hidden = false;
-    $('.pcard__media img', card).style.visibility = 'hidden';
+    (origin || $('.pcard__media img', card)).style.visibility = 'hidden';
     window.history.pushState({ pd: 1 }, '');
     (img.decode ? img.decode().catch(function () {}) : Promise.resolve()).then(function () { return play(card, false); }).then(function (list) {
       list.forEach(function (a) { a.cancel(); });
@@ -104,14 +107,16 @@
   function close() {
     if (pd.hidden) { return; }
     busy = true;
-    var card = current.offsetParent && !current.closest('[inert]') ? current : null;
+    var card = origin || (current.offsetParent && !current.closest('[inert]')) ? current : null;
     cards.forEach(function (c) { $('.pcard__media img', c).style.visibility = c === card ? 'hidden' : ''; });
+    if (origin) { origin.style.visibility = 'hidden'; }
     var faded = pd.classList.contains('is-there') && !calm ? 260 : 0;
     pd.classList.remove('is-there');                 /* background leaves first */
     var done = function (list) {
       pd.hidden = true;
       (list || []).forEach(function (a) { a.cancel(); });
       cards.forEach(function (c) { $('.pcard__media img', c).style.visibility = ''; });
+      if (origin) { origin.style.visibility = ''; origin = null; }
       busy = false;
     };
     window.setTimeout(function () {
@@ -129,6 +134,12 @@
     });
     view.addEventListener('click', function () { window.setTimeout(function () { open(card); }, 140); });
   });
+  /* other pages can open a bag by name, growing it out of their own picture */
+  window.NOIRE = window.NOIRE || {};
+  window.NOIRE.openProduct = function (name, from) {
+    var c = cards.filter(function (x) { return $('.pcard__name', x).textContent === name; })[0];
+    if (c) { open(c, from); }
+  };
   $('.pd__back', pd).onclick = function () { window.history.back(); };
   window.addEventListener('popstate', close);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pd.hidden) { window.history.back(); } });

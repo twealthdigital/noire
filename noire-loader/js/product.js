@@ -21,7 +21,7 @@
     '<span>Size</span><div class="pd__sizes">' +
     ['Mini', 'Small', 'Medium', 'Large'].map(function (s) { return '<button class="pd__size mag rip" type="button">' + s + '</button>'; }).join('') +
     '</div><button class="pd__add mag rip" type="button"><span class="pd__lbl">Add to Cart</span><i class="pd__spin" aria-hidden="true"></i>' +
-    '<i class="pd__tick" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 12.5l4.2 4.2L18.5 8"/></svg></i></button></div>';
+    '<i class="pd__tick" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 12.5l4.2 4.2L18.5 8"/></svg></i></button></div>';
   document.body.appendChild(pd);
 
   var stage = $('.pd__stage', pd), img = $('img', stage), add = $('.pd__add', pd);
@@ -39,13 +39,19 @@
     resetAdd();
     var box = $('.pd__thumbs', pd);
     box.textContent = '';
-    cards.filter(function (c) { return c !== card; }).slice(0, 3).forEach(function (c) {
+    /* the bag being viewed comes first, marked as active; then three others */
+    [card].concat(cards.filter(function (c) { return c !== card; }).slice(0, 3)).forEach(function (c) {
       var b = document.createElement('button');
       b.type = 'button';
-      b.className = 'mag';
+      b.className = 'mag' + (c === card ? ' is-active' : '');
       b.setAttribute('aria-label', $('.pcard__name', c).textContent);
+      if (c === card) { b.setAttribute('aria-current', 'true'); }
       b.innerHTML = '<img alt="" src="' + $('.pcard__media img', c).src + '">';
-      b.onclick = function () { fill(c); img.animate([{ opacity: 0, transform: 'scale(.92)' }, { opacity: 1, transform: 'none' }], T); };
+      b.onclick = function () {
+        if (c === card) { return; }
+        fill(c);
+        img.animate([{ opacity: 0, transform: 'scale(.92)' }, { opacity: 1, transform: 'none' }], T);
+      };
       box.appendChild(b);
     });
   }

@@ -1,4 +1,4 @@
-/* "See all" on Categories opens a full page of bags: filter chips, search, tiles, floating pill */
+/* "See all" on Categories opens a full page of bags: filter chips, search, tiles */
 (function () {
   'use strict';
   var link = document.querySelector('.sec-head--cats .sec-link');
@@ -30,18 +30,16 @@
     '<div class="cp__top">' +
       '<button class="cp__round cp__back" type="button" aria-label="Back"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>' +
       '<div class="cp__titlerow"><div class="cp__titles"><h2>Categories</h2><p>Bags picked for your style</p></div>' +
-      '<button class="cp__round cp__search" type="button" aria-label="Search" aria-pressed="false"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></button>' +
-      '<button class="cp__round cp__saved" type="button" aria-label="Show saved bags" aria-pressed="false">' + heart + '</button></div>' +
+      '<button class="cp__round cp__search" type="button" aria-label="Search" aria-pressed="false"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="cp__ico-find"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></g><path class="cp__ico-close" d="M7 7l10 10M17 7 7 17"/></svg></button></div>' +
       '<div class="cp__find"><input type="search" placeholder="Search bags" aria-label="Search bags"></div>' +
     '</div>' +
     '<div class="cp__chips" aria-label="Filter by category"></div>' +
-    '<div class="cp__scroll"><div class="cp__grid"></div></div>' +
-    '<button class="cp__pill" type="button" aria-pressed="false"><i>' + heart + '</i><span></span></button>';
+    '<div class="cp__scroll"><div class="cp__grid"></div></div>';
   document.body.appendChild(page);
 
   var $ = function (s) { return page.querySelector(s); };
   var grid = $('.cp__grid'), chipBox = $('.cp__chips'), find = $('.cp__find'), input = find.querySelector('input');
-  var savedBtn = $('.cp__saved'), pill = $('.cp__pill'), scroll = $('.cp__scroll');
+  var scroll = $('.cp__scroll');
 
   /* the bags come from the Featured Products cards, so names, prices and pictures stay in one place */
   var bags = cards.map(function (card) {
@@ -56,7 +54,7 @@
     };
   });
 
-  var picked = [], onlySaved = false, query = '', follow = false;
+  var picked = [], query = '', follow = false;
 
   CATS.forEach(function (name) {
     var b = document.createElement('button');
@@ -75,33 +73,22 @@
   });
 
   function saved(b) { return b.fav.getAttribute('aria-pressed') === 'true'; }
-  function savedCount() { return bags.filter(saved).length; }
-
-  function pillText() {
-    var n = savedCount();
-    pill.querySelector('span').textContent = n ? 'Saved ' + n + (n === 1 ? ' bag' : ' bags') : 'Tap the heart to save';
-    pill.setAttribute('aria-pressed', String(onlySaved));
-    savedBtn.setAttribute('aria-pressed', String(onlySaved));
-  }
-
   function draw() {
     grid.textContent = '';
     var q = query.trim().toLowerCase();
     var list = bags.filter(function (b) {
       if (picked.length && !b.cats.some(function (c) { return picked.indexOf(c) > -1; })) { return false; }
-      if (onlySaved && !saved(b)) { return false; }
       return !q || b.name.toLowerCase().indexOf(q) > -1;
     });
     var n = 0;
-    if (!picked.length && !onlySaved && !q) { grid.appendChild(brand(n++)); }
+    if (!picked.length && !q) { grid.appendChild(brand(n++)); }
     list.forEach(function (b) { grid.appendChild(tile(b, n++)); });
     if (!list.length) {
       var p = document.createElement('p');
       p.className = 'cp__empty';
-      p.textContent = onlySaved ? 'No saved bags here yet.' : 'No bags match.';
+      p.textContent = 'No bags match.';
       grid.appendChild(p);
     }
-    pillText();
   }
 
   function brand(i) {
@@ -135,17 +122,12 @@
       e.stopPropagation();
       b.fav.click();                                   /* same heart as on the home page */
       fav.setAttribute('aria-pressed', String(saved(b)));
-      if (onlySaved && !saved(b)) { draw(); } else { pillText(); }
     });
     function go() { if (window.NOIRE && window.NOIRE.openProduct) { window.NOIRE.openProduct(b.name, img); } }
     add.addEventListener('click', function (e) { e.stopPropagation(); go(); });
     t.addEventListener('click', go);
     return t;
   }
-
-  function toggleSaved() { onlySaved = !onlySaved; draw(); }
-  savedBtn.addEventListener('click', toggleSaved);
-  pill.addEventListener('click', toggleSaved);
 
   $('.cp__search').addEventListener('click', function () {
     var on = !find.classList.contains('is-on');

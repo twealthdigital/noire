@@ -44,9 +44,11 @@
 
   var sheet = document.createElement('div');
   sheet.className = 'bagsheet';
-  sheet.innerHTML = '<div class="bagsheet__panel" role="dialog" aria-label="Your cart"><h3>Your Cart <button type="button" data-close>Close</button></h3><div></div></div>';
+  sheet.innerHTML = '<div class="bagsheet__panel" role="dialog" aria-label="Your cart"><div class="bagsheet__grip"><h3>Your Cart <small></small></h3></div><div class="bagsheet__list"></div><div class="bagsheet__foot"><p>Subtotal <strong></strong></p><button type="button">Checkout</button></div></div>';
   document.body.appendChild(sheet);
-  var list = sheet.querySelector('h3 + div');
+  var list = sheet.querySelector('.bagsheet__list');
+  var panel = sheet.querySelector('.bagsheet__panel');
+  var grip = sheet.querySelector('.bagsheet__grip');
 
   function count() { return items.reduce(function (n, it) { return n + it.qty; }, 0); }
   function badges() {
@@ -57,7 +59,12 @@
     });
   }
   function render() {
-    list.textContent = items.length ? '' : 'Your cart is empty.';
+    list.innerHTML = items.length ? '' : '<p class="bagsheet__empty">Your cart is empty.</p>';
+    var n = count();
+    var total = items.reduce(function (t, it) { return t + it.qty * Number(it.price.replace(/[^0-9.]/g, '')); }, 0);
+    sheet.querySelector('h3 small').textContent = n + (n === 1 ? ' item' : ' items');
+    sheet.querySelector('strong').textContent = '$' + total.toLocaleString('en-US');
+    sheet.querySelector('.bagsheet__foot').hidden = !items.length;
     items.forEach(function (it) {
       var row = document.createElement('div');
       row.className = 'bagrow';
@@ -78,10 +85,44 @@
       list.appendChild(row);
     });
   }
-  function openSheet() { render(); sheet.classList.add('is-on'); }
-  sheet.addEventListener('click', function (e) {
-    if (e.target === sheet || e.target.hasAttribute('data-close')) { sheet.classList.remove('is-on'); }
+  function openSheet() {
+    render();
+    panel.classList.remove('is-tall');
+    sheet.classList.add('is-on');
+  }
+  function closeSheet() { sheet.classList.remove('is-on'); }
+  sheet.addEventListener('click', function (e) { if (e.target === sheet) { closeSheet(); } });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeSheet(); } });
+
+  /* drag the handle: up to expand, down to shrink or dismiss */
+  var from = null, dy = 0, height = 0;
+  grip.addEventListener('pointerdown', function (e) {
+    from = e.clientY;
+    dy = 0;
+    height = panel.offsetHeight;
+    grip.setPointerCapture(e.pointerId);
+    panel.classList.add('is-drag');
   });
+  grip.addEventListener('pointermove', function (e) {
+    if (from === null) { return; }
+    dy = e.clientY - from;
+    if (dy > 0) { panel.style.transform = 'translateY(' + dy + 'px)'; panel.style.height = height + 'px'; }
+    else { panel.style.transform = 'none'; panel.style.height = Math.min(window.innerHeight - 52, height - dy) + 'px'; }
+  });
+  function release() {
+    if (from === null) { return; }
+    from = null;
+    var tall = panel.classList.contains('is-tall');
+    void panel.offsetHeight;
+    panel.classList.remove('is-drag');
+    if (dy < -50) { panel.classList.add('is-tall'); }
+    else if (dy > 220 || (dy > 90 && !tall)) { closeSheet(); }
+    else if (dy > 70) { panel.classList.remove('is-tall'); }
+    panel.style.transform = '';
+    panel.style.height = '';
+  }
+  grip.addEventListener('pointerup', release);
+  grip.addEventListener('pointercancel', release);
 
   /* add to cart: cart drops in, then a copy of the product travels into it */
   if (!drop) { return; }

@@ -1,25 +1,28 @@
-/* bottom navigation: sits above the home indicator, slides in with the home page */
+/* floating bottom navigation: a compact pill that stands alone above the page */
 :root {
-  --safe-bottom: max(env(safe-area-inset-bottom, 0px), 18px);   /* simulators report 0 */
-  --nav-h: calc(66px + var(--safe-bottom));
+  --nav-gap: calc(max(env(safe-area-inset-bottom, 0px), 12px) + 6px);   /* clear of the home indicator (simulators report 0) */
+  --nav-h: calc(64px + var(--nav-gap) + 14px);                          /* room the page keeps free at its end */
 }
 
 .navbar {
   position: fixed;
   left: 0;
   right: 0;
-  bottom: 0;
+  bottom: var(--nav-gap);
   z-index: 24;                       /* above the page and its top bar, below product, story and cart sheet */
   display: flex;
-  max-width: 560px;
-  margin: 0 auto;
+  gap: 2px;
+  width: fit-content;
+  margin: 0 auto;                    /* centred, not stretched */
   box-sizing: border-box;
-  padding: 8px max(10px, env(safe-area-inset-right, 0px)) var(--safe-bottom) max(10px, env(safe-area-inset-left, 0px));
-  border-radius: 26px 26px 0 0;
-  background: #fff;
-  box-shadow: 0 -10px 34px rgba(90, 0, 25, .12);
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .94);
+  -webkit-backdrop-filter: blur(14px);
+          backdrop-filter: blur(14px);
+  box-shadow: 0 16px 40px rgba(90, 0, 25, .24), 0 2px 8px rgba(90, 0, 25, .08);
   font-family: 'Jost', system-ui, sans-serif;
-  transform: translateY(110%);
+  transform: translateY(190%);
   visibility: hidden;
   transition: transform .5s cubic-bezier(.4, 0, .2, 1), visibility 0s .5s;
 }
@@ -32,34 +35,35 @@
 
 /* while typing in search the bar steps aside (keyboards would push it up) */
 .home.is-in + .navbar.is-typing {
-  transform: translateY(110%);
+  transform: translateY(190%);
   visibility: hidden;
   transition: transform .3s cubic-bezier(.4, 0, .2, 1), visibility 0s .3s;
 }
 
 .navtab {
-  flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  min-height: 50px;
-  padding: 4px 0 0;
+  gap: 3px;
+  width: 68px;
+  height: 52px;
+  padding: 0;
   border: 0;
-  background: none;
+  border-radius: 26px;
+  background: transparent;
   color: rgba(90, 0, 25, .45);
-  font: 500 11px/1 'Jost', system-ui, sans-serif;
-  letter-spacing: .02em;
+  font: 500 10px/1 'Jost', system-ui, sans-serif;
+  letter-spacing: .03em;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: color .25s ease, transform .2s ease;
+  transition: color .25s ease, background-color .3s ease, transform .2s ease;
 }
 
 .navtab:active { transform: scale(.92); }
-.navtab.is-active { color: #7a0a2e; }
+.navtab.is-active { color: #7a0a2e; background: rgba(122, 10, 46, .09); }
 
-.navtab__ico { position: relative; display: grid; place-items: center; width: 28px; height: 28px; }
+.navtab__ico { display: grid; place-items: center; width: 24px; height: 24px; }
 .navtab__ico svg { grid-area: 1 / 1; }
 
 /* home: line icon when idle, solid when active */
@@ -68,26 +72,8 @@
 .navtab.is-active .ico-fill { opacity: 1; transform: none; }
 .navtab.is-active .ico-line { opacity: 0; }
 
-.navbadge {
-  position: absolute;
-  top: -4px;
-  right: -8px;
-  min-width: 17px;
-  height: 17px;
-  padding: 0 4px;
-  box-sizing: border-box;
-  border-radius: 9px;
-  background: #7a0a2e;
-  color: #fff;
-  font: 600 10.5px/17px 'Jost', sans-serif;
-  text-align: center;
-  transform: scale(0);
-  transition: transform .35s cubic-bezier(.34, 1.5, .64, 1);
-}
-.navbadge.has { transform: scale(1); }
-
-/* content never hides behind the bar */
-.moments { padding-bottom: calc(26px + var(--nav-h)); }   /* last section: its own background runs under the bar */
+/* last section keeps free room so nothing hides behind the pill */
+.moments { padding-bottom: calc(26px + var(--nav-h)); }
 
 @media (prefers-reduced-motion: reduce) {
   .navbar, .home.is-in + .navbar { transition: none; }

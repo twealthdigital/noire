@@ -57,10 +57,6 @@
       b.classList.toggle('has', n > 0);
       if (n) { b.querySelector('b').textContent = n; }
     });
-    Array.prototype.forEach.call(document.querySelectorAll('.navbadge'), function (b) {
-      b.classList.toggle('has', n > 0);
-      if (n) { b.textContent = n; }
-    });
   }
   function render() {
     list.innerHTML = items.length ? '' : '<p class="bagsheet__empty">Your cart is empty.</p>';

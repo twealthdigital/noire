@@ -780,3 +780,35 @@
 .pager button[aria-current="page"] { background: #7a0a2e; color: #fff; }
 .ppage { padding-bottom: 16px; }          /* room for the button shadows */
 .pager { margin-top: 4px; }
+
+/* ----- collapsed banner: pearl balls bouncing on ripples ----- */
+.orbs { position: absolute; top: 0; bottom: 0; right: 0; left: 0; z-index: 3; pointer-events: none; opacity: 1; transition: opacity .35s ease .35s; }
+.slide.is-active .orbs { opacity: 0; transition: opacity .35s ease; }
+.slide.is-active .orbs * , .slide.is-active .orbs *::before, .slide.is-active .orbs *::after { animation-play-state: paused; transition: animation-play-state 0s .4s; }
+.orb { position: absolute; left: 50%; width: var(--s); margin-left: calc(var(--s) / -2); height: 23%; bottom: var(--floor); --t: 1.7s; }
+.orb i { position: absolute; left: 0; bottom: 0; width: var(--s); height: var(--s); border-radius: 50%; transform-origin: 50% 100%;
+  background: radial-gradient(circle at 34% 28%, #fff 0 9%, var(--c1) 28%, var(--c2) 70%, var(--c3) 100%);
+  box-shadow: inset -2px -3px 5px rgba(90, 0, 25, .22), 0 3px 8px rgba(0, 0, 0, .28);
+  animation: orb-bounce var(--t) var(--d) infinite; }
+.orb::before, .orb::after { content: ""; position: absolute; left: 50%; bottom: -4px; width: 30px; height: 9px; margin-left: -15px; border: 1px solid rgba(255, 239, 222, .8); border-radius: 50%; opacity: 0;
+  animation: orb-ripple var(--t) var(--d) ease-out infinite; }
+.orb::after { animation-delay: calc(var(--d) + .22s); }
+.orb--a { --s: 17px; --floor: 68%; --d: 0s;    --c1: #fffaf3; --c2: #ecd9c3; --c3: #b99a7c; }
+.orb--b { --s: 22px; --floor: 39%; --d: -.6s;  --c1: #ffffff; --c2: #f1ecea; --c3: #b9adb0; --t: 1.95s; }
+.orb--c { --s: 14px; --floor: 10%; --d: -1.15s; --c1: #fbead8; --c2: #dcbd98; --c3: #9c7652; --t: 1.55s; }
+@keyframes orb-bounce {
+  0%, 100% { bottom: 0; transform: scale(1.16, .82); animation-timing-function: cubic-bezier(.2, .65, .4, 1); }
+  10%      { transform: scale(.94, 1.07); }
+  50%      { bottom: calc(100% - var(--s)); transform: scale(1); animation-timing-function: cubic-bezier(.6, 0, .8, .35); }
+  92%      { transform: scale(.94, 1.07); }
+}
+@keyframes orb-ripple { 0% { opacity: .9; transform: scale(.35); } 70%, 100% { opacity: 0; transform: scale(1.25); } }
+@media (prefers-reduced-motion: reduce) { .orb i, .orb::before, .orb::after { animation: none; } }
+/* slow liquid wave along the foot of the strip */
+.orbs { overflow: hidden; border-radius: inherit; }
+.orbs::before, .orbs::after { content: ""; position: absolute; left: 50%; bottom: -104px; width: 130px; height: 130px; margin-left: -65px; border-radius: 41%; background: rgba(251, 234, 216, .2); animation: orb-wave 5s linear infinite; }
+.orbs::after { bottom: -100px; border-radius: 39%; background: rgba(255, 255, 255, .12); animation: orb-wave 7.5s linear infinite reverse; }
+.orb::before, .orb::after { border-width: 1.5px; }
+.slide.is-active .orbs::before, .slide.is-active .orbs::after { animation-play-state: paused; }
+@keyframes orb-wave { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .orbs::before, .orbs::after { animation: none; } }

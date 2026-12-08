@@ -18,8 +18,6 @@
   border-radius: 30px;
   overflow: hidden;
   background: linear-gradient(180deg, #7a0a2e 0%, #5a0019 55%, #3d000f 100%);
-  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 60%, transparent 100%);
-          mask-image: linear-gradient(180deg, #000 0%, #000 60%, transparent 100%);   /* whole container fades down to transparent */
   color: #f6e9e1;
   font-family: 'Jost', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
@@ -28,6 +26,24 @@
 
 
 .exp__stage { position: relative; }
+
+/* soft dark overlay so the headline pops */
+.exp__stage::before,
+.exp__stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.exp__stage::before {
+  z-index: 1;
+  background: linear-gradient(100deg, rgba(18, 0, 5, .58) 0%, rgba(18, 0, 5, .38) 55%, rgba(18, 0, 5, .14) 100%);
+}
+/* card fades into the cream at the bottom (the words stay above it) */
+.exp__stage::after {
+  z-index: 2;
+  background: linear-gradient(180deg, rgba(251, 247, 243, 0) 60%, #fbf7f3 98%);
+}
 
 /* ---------- the lady: big, right side, top of the panel to the bottom ---------- */
 
@@ -49,8 +65,9 @@
 
 .exp__copy {
   position: absolute;
-  z-index: 2;
+  z-index: 3;                                /* in front of the overlay and the fade */
   top: 30px;
+  bottom: 22px;
   left: 18px;
   right: 14px;
   display: grid;                             /* every line sits in the same cell, so height = tallest one */
@@ -58,7 +75,8 @@
 }
 .exp__item {
   grid-area: 1 / 1;
-  align-self: center;
+  display: flex;
+  flex-direction: column;
   visibility: hidden;
   pointer-events: none;
 }
@@ -79,17 +97,16 @@
   font: 700 clamp(52px, 17.5vw, 96px)/.92 'Cormorant Garamond', Georgia, serif;
   letter-spacing: -.015em;
   color: #fbeee6;
-  text-shadow: 0 2px 22px rgba(61, 0, 15, .55);
+  text-shadow: 0 2px 4px rgba(18, 0, 5, .45), 0 6px 28px rgba(18, 0, 5, .75);
 }
 .exp__title em { font-style: italic; font-weight: 600; color: #e9cfa0; }
 .exp__w { display: inline-block; }
 
 .exp__text {
-  margin: 14px 0 0;
-  max-width: 17ch;
-  font: 400 12.5px/1.45 'Jost', sans-serif;
-  color: rgba(246, 233, 225, .85);
-  text-shadow: 0 1px 10px rgba(61, 0, 15, .6);
+  margin: auto 0 0;                          /* pushed down to the bottom of the card */
+  text-align: center;
+  font: 600 15px/1.4 'Jost', sans-serif;
+  color: #5a0019;
 }
 
 /* each piece rises in with a small stagger, and slips away upward */

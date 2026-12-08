@@ -16,3 +16,6 @@
 .mview__row b { flex: 1; font: italic 600 22px 'Cormorant Garamond', Georgia, serif; }
 .mview__row button { height: 36px; min-width: 36px; padding: 0 10px; border: 0; border-radius: 999px; background: rgba(0, 0, 0, .4); color: #fff; font: 500 13px 'Jost', sans-serif; cursor: pointer; }
 .mview { overflow: hidden; }
+.mview { background-size: cover; background-position: center; }
+.mview__bars { display: flex; gap: 5px; }
+.mview__bars .mview__bar { flex: 1; }

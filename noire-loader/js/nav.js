@@ -1,4 +1,4 @@
-/* floating nav: home / shop / categories / profile, plus "Shop Now" -> Featured Products */
+/* floating nav: home / shop / moments / profile, plus "Shop Now" -> Featured Products */
 (function () {
   'use strict';
   var nav = document.getElementById('navbar');
@@ -6,7 +6,7 @@
   if (!nav || !home) { return; }
 
   var input   = home.querySelector('.search__input');
-  var catHead = home.querySelector('.sec-head--cats');
+  var moments = home.querySelector('.moments');
   var shop    = document.getElementById('shop');
   var tabs    = Array.prototype.slice.call(nav.querySelectorAll('.navtab'));
   var calm    = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -21,12 +21,12 @@
   }
 
   /* gentle eased scroll; a touch or wheel hands control straight back */
-  function scrollTo(y) {
+  function scrollTo(y, done) {
     window.cancelAnimationFrame(anim);
     var from = home.scrollTop, max = home.scrollHeight - home.clientHeight;
     y = Math.max(0, Math.min(max, y));
     var dist = y - from;
-    if (calm || Math.abs(dist) < 2) { home.scrollTop = y; return; }
+    if (calm || Math.abs(dist) < 2) { home.scrollTop = y; if (done) { done(); } return; }
     var dur = Math.min(950, 450 + Math.abs(dist) * .25), t0 = performance.now();
     function stop() { window.cancelAnimationFrame(anim); }
     home.addEventListener('touchstart', stop, { once: true, passive: true });
@@ -35,8 +35,14 @@
       var p = Math.min(1, (now - t0) / dur);
       var e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;      /* ease in-out */
       home.scrollTop = from + dist * e;
-      if (p < 1) { anim = window.requestAnimationFrame(step); }
+      if (p < 1) { anim = window.requestAnimationFrame(step); } else if (done) { done(); }
     })(t0);
+  }
+
+  /* once the page has landed on Moments, the first moment opens by itself */
+  function openFirst() {
+    var first = moments && moments.querySelector('.moment');
+    if (first) { window.setTimeout(function () { first.click(); }, 150); }
   }
 
   var TOP = 118;                      /* leaves room for the header that slides in */
@@ -44,8 +50,11 @@
     lock = Date.now() + 1100;         /* tab stays put while the page glides */
     setActive(name);
     if (name === 'home') { scrollTo(0); return; }
-    var el = name === 'shop' ? shop : catHead;
-    if (el) { scrollTo(home.scrollTop + el.getBoundingClientRect().top - TOP); }
+    if (name === 'moments') {
+      if (moments) { scrollTo(home.scrollTop + moments.getBoundingClientRect().top - TOP, openFirst); }
+      return;
+    }
+    if (shop) { scrollTo(home.scrollTop + shop.getBoundingClientRect().top - TOP); }
   }
 
   nav.addEventListener('click', function (e) {
@@ -66,8 +75,8 @@
     raf = 0;
     if (Date.now() < lock) { return; }
     var h = window.innerHeight, name = 'home';
-    if (shop && shop.getBoundingClientRect().top < h * .5) { name = 'shop'; }
-    else if (catHead && catHead.getBoundingClientRect().top < h * .45) { name = 'categories'; }
+    if (moments && moments.getBoundingClientRect().top < h * .6) { name = 'moments'; }
+    else if (shop && shop.getBoundingClientRect().top < h * .5) { name = 'shop'; }
     var cur = nav.querySelector('.navtab.is-active');
     if (!cur || cur.getAttribute('data-tab') !== name) {
       if (cur && cur.getAttribute('data-tab') === 'profile') { return; }

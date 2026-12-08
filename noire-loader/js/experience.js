@@ -97,3 +97,35 @@
   show(0);
 })();
 
+
+/* closing mark: when you scroll to it the logo falls in like the loading screen, and the back-to-top button drops with it */
+(function () {
+  'use strict';
+  var box = document.getElementById('homeClose');
+  if (!box) { return; }
+  var stage = box.querySelector('.close__stage');
+  var logo  = box.querySelector('.close__logo');
+  var btn   = box.querySelector('.close__top');
+  var home  = document.getElementById('home');
+  var calm  = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function setDrop() {                           /* start just above the top of the screen */
+    var vb = logo.viewBox.baseVal, r = logo.getBoundingClientRect(), scale = r.width / vb.width;
+    if (scale) { logo.style.setProperty('--drop', Math.ceil(Math.max(r.top, 0) / scale + vb.height + 120)); }
+    btn.style.setProperty('--drop', Math.ceil(Math.max(btn.getBoundingClientRect().top, 0) + 160));
+  }
+
+  btn.addEventListener('click', function () {
+    var el = home || window;
+    if (el.scrollTo) { el.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }); }
+  });
+
+  if (calm || !('IntersectionObserver' in window)) { box.classList.add('is-play'); return; }
+
+  new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.intersectionRatio >= .3 && !box.classList.contains('is-play')) { setDrop(); box.classList.add('is-play'); }
+      else if (!e.isIntersecting) { box.classList.remove('is-play'); }   /* plays again next time you come back down */
+    });
+  }, { threshold: [0, .3] }).observe(stage);
+})();
